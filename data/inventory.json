@@ -20,6 +20,23 @@
     {
       "brand": "Bambu Lab",
       "material": "PETG Matte",
+      "colorName": "Black",
+      "hex": "#000000",
+      "form": "refill",
+      "mounted": false,
+      "netWeightG": 1000,
+      "remainingPct": 100,
+      "sealed": true,
+      "dryState": "dry",
+      "location": {
+        "kind": "storage"
+      },
+      "id": "59f628f5-06d0-4230-bc03-7ae439d3ab39",
+      "addedAt": "2026-11-29T11:39:44.387Z"
+    },
+    {
+      "brand": "Bambu Lab",
+      "material": "PETG Matte",
       "colorName": "White",
       "hex": "#FFFFFF",
       "form": "refill",
@@ -1022,6 +1039,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-11-29T11:39:37.653Z",
+  "updatedAt": "2026-11-29T11:39:44.387Z",
   "resealBags": 10
 }
