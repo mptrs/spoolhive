@@ -145,13 +145,16 @@
       "mounted": false,
       "netWeightG": 1000,
       "remainingPct": 100,
-      "sealed": true,
+      "sealed": false,
       "dryState": "dry",
       "location": {
-        "kind": "storage"
+        "kind": "ams",
+        "printer": "maker-bee",
+        "slot": 3
       },
       "id": "5a42e2b0-3364-4219-b25d-26c0249d1173",
-      "addedAt": "2026-11-29T11:14:16.776Z"
+      "addedAt": "2026-11-29T11:14:16.776Z",
+      "openedAt": "2026-11-29T14:01:54.490Z"
     },
     {
       "brand": "Bambu Lab",
@@ -1088,6 +1091,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-11-29T14:01:38.390Z",
+  "updatedAt": "2026-11-29T14:01:54.490Z",
   "resealBags": 10
 }
