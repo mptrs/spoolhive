@@ -19,6 +19,23 @@
   "spools": [
     {
       "brand": "Bambu Lab",
+      "material": "PETG Matte",
+      "colorName": "Baby Blue",
+      "hex": "#B9D9EB",
+      "form": "spool",
+      "mounted": false,
+      "netWeightG": 1000,
+      "remainingPct": 100,
+      "sealed": true,
+      "dryState": "dry",
+      "location": {
+        "kind": "storage"
+      },
+      "id": "894aeed8-fe3d-4bd8-82e0-ac8060427dc2",
+      "addedAt": "2026-11-29T11:12:25.824Z"
+    },
+    {
+      "brand": "Bambu Lab",
       "material": "PLA Matte",
       "colorName": "Charcoal",
       "hex": "#000000",
@@ -852,6 +869,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-11-29T11:11:59.116Z",
+  "updatedAt": "2026-11-29T11:12:25.825Z",
   "resealBags": 10
 }
