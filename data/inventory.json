@@ -19,6 +19,23 @@
   "spools": [
     {
       "brand": "Bambu Lab",
+      "material": "PETG Matte",
+      "colorName": "Gray",
+      "hex": "#7F7E83",
+      "form": "spool",
+      "mounted": false,
+      "netWeightG": 1000,
+      "remainingPct": 100,
+      "sealed": true,
+      "dryState": "dry",
+      "location": {
+        "kind": "storage"
+      },
+      "id": "5e0389d4-96e1-4d89-b329-79e09ae8cd28",
+      "addedAt": "2026-11-29T11:13:17.975Z"
+    },
+    {
+      "brand": "Bambu Lab",
       "material": "PETG Translucent",
       "colorName": "Clear",
       "hex": "#DDE3E6",
@@ -903,6 +920,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-11-29T11:13:04.366Z",
+  "updatedAt": "2026-11-29T11:13:17.975Z",
   "resealBags": 10
 }
