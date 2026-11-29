@@ -2,8 +2,9 @@ import type { JSX } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { canEdit, useApp } from '../lib/store';
 import { href, navigate } from '../lib/router';
-import { colourGroups, families, type ColourGroup } from '../lib/stock';
-import { JumpNav, Reels, SearchField, filterFamilies } from '../components/stock';
+import { colourGroups, matchesGroup, productLines, type ColourGroup, type ProductLine } from '../lib/stock';
+import { finishName } from '../lib/catalog';
+import { Reels, SearchField } from '../components/stock';
 import { needsSpool } from '../lib/types';
 import { Icon, SpoolDisc, TabBar } from '../components/ui';
 import { SpoolDetail } from './SpoolDetail';
@@ -16,11 +17,30 @@ export function Inventory({ selected }: { selected: string | null }): JSX.Elemen
   const { inv } = app;
   const writable = canEdit(app);
   const [query, setQuery] = useState('');
+  const [fam, setFam] = useState('');
+  const [line, setLine] = useState('');
 
-  const all = useMemo(() => families(inv.spools), [inv.spools]);
+  const all = useMemo(() => productLines(inv.spools), [inv.spools]);
   const lowCount = useMemo(() => colourGroups(inv.spools).filter((g) => g.low).length, [inv.spools]);
 
-  const visible = useMemo(() => filterFamilies(all, query), [all, query]);
+  const fams = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const l of all) counts.set(l.family, (counts.get(l.family) ?? 0) + l.spools);
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [all]);
+  // A filter left over from spools that are gone falls back to everything.
+  const activeFam = fams.some(([f]) => f === fam) ? fam : '';
+  const famLines = activeFam ? all.filter((l) => l.family === activeFam) : [];
+  const activeLine = famLines.some((l) => l.key === line) ? line : '';
+
+  const visible = useMemo(
+    () =>
+      all
+        .filter((l) => (!activeFam || l.family === activeFam) && (!activeLine || l.key === activeLine))
+        .map((l) => (query.trim() ? { ...l, groups: l.groups.filter((g) => matchesGroup(g, query)) } : l))
+        .filter((l) => l.groups.length > 0),
+    [all, activeFam, activeLine, query],
+  );
 
   const sealed = inv.spools.filter((s) => s.sealed).length;
   const grams = inv.spools.reduce((sum, s) => sum + (s.netWeightG * s.remainingPct) / 100, 0);
@@ -45,15 +65,34 @@ export function Inventory({ selected }: { selected: string | null }): JSX.Elemen
             <span>Reorder ›</span>
           </a>
         )}
-
-        <div style={{ marginTop: '12px' }}>
-          <SearchField value={query} onInput={setQuery} />
-        </div>
-
-        <JumpNav families={visible} header={header} />
       </header>
 
       <div class="screen__body">
+        {inv.spools.length > 0 && (
+          <div class="invfilter">
+            <SearchField value={query} onInput={setQuery} placeholder="Search colour, brand, type" />
+            <div class="famgrid" style={{ '--cols': Math.min(fams.length + 1, 5) }} role="group" aria-label="Filter by material">
+              <FamTile name="All" count={inv.spools.length} on={!activeFam} onClick={() => setFam('')} />
+              {fams.map(([f, n]) => (
+                <FamTile key={f} name={f} count={n} on={activeFam === f} onClick={() => { setFam(f); setLine(''); }} />
+              ))}
+            </div>
+            {famLines.length > 1 && (
+              <div class="linegrid" role="group" aria-label={`Filter ${activeFam} by type`}>
+                {famLines.map((l) => (
+                  <button key={l.key} type="button" class="linetile" aria-pressed={activeLine === l.key} onClick={() => setLine(activeLine === l.key ? '' : l.key)}>
+                    <span class="grow">
+                      <span class="linetile__name">{finishName(l.material, l.family)}</span>
+                      <span class="linetile__brand">{l.brand}</span>
+                    </span>
+                    <span class="mono linetile__n">{l.spools}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         {visible.length === 0 && (
           <div class="empty">
             {inv.spools.length === 0 ? (
@@ -72,20 +111,18 @@ export function Inventory({ selected }: { selected: string | null }): JSX.Elemen
           </div>
         )}
 
-        {visible.map((f) => (
-          // The id sits on the section, not the sticky heading: a stuck heading
-          // reports where it is pinned, so scrolling to it would go nowhere.
-          <section key={f.name} id={`fam-${f.name}`}>
-            <div class="famhead">
-              <h2>{f.name}</h2>
-              <div class="famhead__sub">
-                {f.sealed} sealed · {f.spools - f.sealed} open
-              </div>
+        {visible.map((l) => (
+          <section key={l.key}>
+            <div class="famhead famhead--line">
+              <h2>
+                {l.material} <span>{l.brand}</span>
+              </h2>
+              <div class="famhead__sub">{lineSummary(l)}</div>
             </div>
             <div class="groups">
-            {f.groups.map((g) => (
-              <GroupRow key={g.key} group={g} selected={selected} />
-            ))}
+              {l.groups.map((g) => (
+                <GroupRow key={g.key} group={g} selected={selected} />
+              ))}
             </div>
           </section>
         ))}
@@ -163,6 +200,20 @@ function swapSpool(e: MouseEvent, selected: string | null, id: string): void {
   if (id !== selected) navigate(`/spool/${id}`, { replace: true });
 }
 
+function FamTile({ name, count, on, onClick }: { name: string; count: number; on: boolean; onClick: () => void }): JSX.Element {
+  return (
+    <button type="button" class="famtile" data-on={on} aria-pressed={on} onClick={onClick}>
+      <span class="famtile__name">{name}</span>
+      <span class="famtile__sub mono">{count}</span>
+    </button>
+  );
+}
+
+function lineSummary(l: ProductLine): string {
+  const open = l.spools - l.sealed;
+  return [`${l.spools} ${l.spools === 1 ? 'spool' : 'spools'}`, l.sealed ? `${l.sealed} sealed` : '', open ? `${open} open` : ''].filter(Boolean).join(' · ');
+}
+
 function summary(g: ColourGroup): string {
   const open = g.spools.length - g.sealed;
   const parts = [];
@@ -194,9 +245,7 @@ function GroupRow({ group: g, selected }: { group: ColourGroup; selected: string
           {g.colorName}
           {g.low && <span class="sr-only"> (running low)</span>}
         </span>
-        <span class="colourrow__sub truncate">
-          {g.brand} · {g.material}
-        </span>
+        <span class="colourrow__sub truncate">{summary(g)}</span>
       </span>
       <span class="colourrow__printer">{g.loaded && <Icon name="loaded" size={18} />}</span>
       <Reels spools={g.spools} />

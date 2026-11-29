@@ -3,9 +3,17 @@ import { useMemo, useState } from 'preact/hooks';
 import { useApp } from '../lib/store';
 import { navigate, query } from '../lib/router';
 import type { Location } from '../lib/types';
-import { BackButton, Note, Swatch } from '../components/ui';
+import { BackButton, Icon, Note, Swatch } from '../components/ui';
 import { ColorPicker, type Picked } from '../components/ColorPicker';
-import { addSpool, decodeLocation, encodeLocation, locationOptions } from '../lib/actions';
+import { addSpools, decodeLocation, encodeLocation, locationOptions } from '../lib/actions';
+
+/** Enough for a bulk order; more than this is a mis-tap. */
+const MAX_COUNT = 20;
+
+/** "one goes" / "3 go": the rest after the first of `count`. */
+function others(count: number, one = 'goes', many = 'go'): string {
+  return count === 2 ? `one ${one}` : `${count - 1} ${many}`;
+}
 
 export function AddSpool(): JSX.Element {
   const { inv } = useApp();
@@ -30,6 +38,7 @@ export function AddSpool(): JSX.Element {
   const [sealed, setSealed] = useState(true);
   const [remaining, setRemaining] = useState(100);
   const [weight, setWeight] = useState(1000);
+  const [count, setCount] = useState(1);
   // A refill with no spool under it is still in its factory bag.
   const isSealed = sealed || (form === 'refill' && !mounted);
 
@@ -65,6 +74,24 @@ export function AddSpool(): JSX.Element {
             <span class="mono" style={{ fontSize: '11px', color: 'var(--dim)' }}>
               {selection.hex.toUpperCase()}
             </span>
+          </div>
+
+          <div class="card row qtycard" data-many={count > 1} style={{ marginTop: '12px' }}>
+            <span class="grow">
+              <span style={{ display: 'block', fontSize: '13.5px', fontWeight: 600 }}>How many</span>
+              <span class="muted" style={{ display: 'block', marginTop: '2px' }}>
+                {count === 1 ? 'Same colour, bought together' : `${count} identical spools in one go`}
+              </span>
+            </span>
+            <div class="stepper stepper--lg">
+              <button type="button" aria-label="One fewer" disabled={count <= 1} onClick={() => setCount(Math.max(1, count - 1))}>
+                <Icon name="minus" size={18} />
+              </button>
+              <span aria-live="polite">{count}</span>
+              <button type="button" aria-label="One more" disabled={count >= MAX_COUNT} onClick={() => setCount(Math.min(MAX_COUNT, count + 1))}>
+                <Icon name="plus" size={18} />
+              </button>
+            </div>
           </div>
 
           <div style={{ marginTop: '16px' }}>
@@ -172,7 +199,7 @@ export function AddSpool(): JSX.Element {
             class="btn btn--block"
             style={{ marginTop: '20px' }}
             onClick={() => {
-              const id = addSpool({
+              const [id] = addSpools({
                 brand: selection.brand,
                 material: selection.material,
                 colorName: selection.color,
@@ -186,12 +213,32 @@ export function AddSpool(): JSX.Element {
                 openedAt: isSealed ? undefined : new Date().toISOString(),
                 dryState: 'dry',
                 location: form === 'refill' && !mounted ? { kind: 'storage' } : location,
-              });
+              }, count);
               navigate(`/spool/${id}`, { replace: true });
             }}
           >
-            Add to inventory
+            {count === 1 ? 'Add to inventory' : `Add ${count} spools to inventory`}
           </button>
+
+          {count > 1 && location.kind !== 'storage' && !(form === 'refill' && !mounted) && (
+            <div style={{ marginTop: '12px' }}>
+              <Note>
+                One goes {location.kind === 'ams' ? `into AMS slot ${location.slot}` : 'into the printer'}. The other {others(count)} to storage.
+              </Note>
+            </div>
+          )}
+
+          {count > 1 && !isSealed && (
+            <div style={{ marginTop: '12px' }}>
+              <Note>Only the first is marked opened. The other {others(count, 'stays', 'stay')} sealed.</Note>
+            </div>
+          )}
+
+          {count > 1 && form === 'refill' && mounted && (
+            <div style={{ marginTop: '12px' }}>
+              <Note>Only the first goes on a reusable spool. The other {others(count, 'waits', 'wait')} in storage as refills.</Note>
+            </div>
+          )}
 
           {form === 'refill' && !mounted && (
             <div style={{ marginTop: '12px' }}>

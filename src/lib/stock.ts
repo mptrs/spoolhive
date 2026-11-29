@@ -97,3 +97,41 @@ export function families(spools: Spool[]): Family[] {
     }))
     .sort((a, b) => b.spools - a.spools || a.name.localeCompare(b.name));
 }
+
+/** One product: a brand's material, such as Bambu Lab PLA Matte, with the colours you own of it. */
+export interface ProductLine {
+  key: string;
+  brand: string;
+  material: string;
+  family: string;
+  groups: ColourGroup[];
+  spools: number;
+  sealed: number;
+}
+
+/** Product lines biggest first; colours inside alphabetical. */
+export function productLines(spools: Spool[]): ProductLine[] {
+  const map = new Map<string, Spool[]>();
+  for (const s of spools) {
+    const k = `${s.brand}|${s.material}`;
+    map.set(k, [...(map.get(k) ?? []), s]);
+  }
+  return [...map.entries()]
+    .map(([key, members]) => ({
+      key,
+      brand: members[0].brand,
+      material: members[0].material,
+      family: family(members[0].material),
+      groups: colourGroups(members).sort(byName),
+      spools: members.length,
+      sealed: members.filter((s) => s.sealed).length,
+    }))
+    .sort((a, b) => b.spools - a.spools || a.material.localeCompare(b.material) || a.brand.localeCompare(b.brand));
+}
+
+/** Every word of the query must start a word of the colour, brand or material: "matte green" finds Grass Green PLA Matte. */
+export function matchesGroup(g: ColourGroup, query: string): boolean {
+  const words = `${g.colorName} ${g.brand} ${g.material}`.toLowerCase().split(/\s+/);
+  const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return tokens.every((q) => words.some((w) => w.startsWith(q)));
+}

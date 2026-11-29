@@ -2,21 +2,33 @@ import { mutate } from './store';
 import { canBag, freeBags, totalSlots, type Inventory, type Location, type Printer, type Spool } from './types';
 import { newId } from './util';
 
-export function addSpool(spool: Omit<Spool, 'id' | 'addedAt'>): string {
-  const id = newId();
+/**
+ * Adds `count` identical spools in one change. Only the first goes where the
+ * form said and keeps its opened state and reusable spool: a slot holds one
+ * spool, and a box of several rarely arrives with more than one opened. The
+ * rest go to storage sealed. Returns the new ids, first one first.
+ */
+export function addSpools(spool: Omit<Spool, 'id' | 'addedAt'>, count = 1): string[] {
+  const ids = Array.from({ length: Math.max(1, count) }, () => newId());
+  const now = new Date().toISOString();
   const loaded = spool.location.kind !== 'storage';
   mutate((inv) => {
-    inv.spools.unshift({
-      ...spool,
-      id,
-      addedAt: new Date().toISOString(),
-      // Putting it straight into a printer means it is open, whatever the form said.
-      ...(loaded && spool.sealed ? { sealed: false, openedAt: new Date().toISOString() } : {}),
-    });
+    const added: Spool[] = ids.map((id, i) =>
+      i === 0
+        ? {
+            ...spool,
+            id,
+            addedAt: now,
+            // Putting it straight into a printer means it is open, whatever the form said.
+            ...(loaded && spool.sealed ? { sealed: false, openedAt: now } : {}),
+          }
+        : { ...spool, id, addedAt: now, mounted: false, sealed: true, remainingPct: 100, openedAt: undefined, location: { kind: 'storage' } },
+    );
+    inv.spools.unshift(...added);
     // A refill that arrives already on a reusable spool takes one from the pool.
     if (spool.form === 'refill' && spool.mounted) inv.emptySpools = Math.max(0, inv.emptySpools - 1);
-  }, `Add ${spool.brand} ${spool.material} ${spool.colorName}`);
-  return id;
+  }, `Add ${ids.length > 1 ? `${ids.length}× ` : ''}${spool.brand} ${spool.material} ${spool.colorName}`);
+  return ids;
 }
 
 export function updateSpool(id: string, patch: Partial<Spool>, message?: string): void {
