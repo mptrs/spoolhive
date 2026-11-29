@@ -20,6 +20,23 @@
     {
       "brand": "Bambu Lab",
       "material": "PLA Matte",
+      "colorName": "Nardo Gray",
+      "hex": "#757575",
+      "form": "refill",
+      "mounted": false,
+      "netWeightG": 1000,
+      "remainingPct": 100,
+      "sealed": true,
+      "dryState": "dry",
+      "location": {
+        "kind": "storage"
+      },
+      "id": "e6adc0b0-d188-4a01-b114-3504cf3f0fc0",
+      "addedAt": "2026-11-29T11:40:26.219Z"
+    },
+    {
+      "brand": "Bambu Lab",
+      "material": "PLA Matte",
       "colorName": "Ivory White",
       "hex": "#FFFFFF",
       "form": "refill",
@@ -1056,6 +1073,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-11-29T11:40:16.313Z",
+  "updatedAt": "2026-11-29T11:40:26.220Z",
   "resealBags": 10
 }
