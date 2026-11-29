@@ -18,6 +18,23 @@
   ],
   "spools": [
     {
+      "brand": "Bambu Lab",
+      "material": "PETG Matte",
+      "colorName": "Avocado Green",
+      "hex": "#BCE194",
+      "form": "spool",
+      "mounted": false,
+      "netWeightG": 1000,
+      "remainingPct": 100,
+      "sealed": true,
+      "dryState": "dry",
+      "location": {
+        "kind": "storage"
+      },
+      "id": "e81295e3-259c-4537-8e8d-230bd0575f4c",
+      "addedAt": "2026-11-29T11:11:42.254Z"
+    },
+    {
       "brand": "Elegoo",
       "material": "PLA Marble",
       "colorName": "Marble",
@@ -818,6 +835,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-11-29T10:57:48.145Z",
+  "updatedAt": "2026-11-29T11:11:42.254Z",
   "resealBags": 10
 }
