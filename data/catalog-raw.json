@@ -855,6 +855,62 @@
  },
  {
   "brand": "Bambu Lab",
+  "material": "PETG Matte",
+  "color": "Black",
+  "hex": "#000000",
+  "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Matte",
+  "color": "White",
+  "hex": "#FFFFFF",
+  "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Matte",
+  "color": "Pink",
+  "hex": "#FABBCB",
+  "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Matte",
+  "color": "Violet",
+  "hex": "#A7A4E0",
+  "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Matte",
+  "color": "Baby Blue",
+  "hex": "#B9D9EB",
+  "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Matte",
+  "color": "Avocado Green",
+  "hex": "#BCE194",
+  "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Matte",
+  "color": "Lime",
+  "hex": "#C0DF16",
+  "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Matte",
+  "color": "Gray",
+  "hex": "#7F7E83",
+  "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
   "material": "PETG Translucent",
   "color": "Translucent Pink",
   "hex": "#F9C1BD",

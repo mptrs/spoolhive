@@ -42,9 +42,12 @@ const BRANDS = { ELEGOO: 'Elegoo', 'Bambu Lab': 'Bambu Lab' };
  * White" and a community "PLA / Matte Ivory White" becoming two entries.
  *
  * Ordered: first match wins. `cut` is stripped off the front of the name.
+ * An optional fourth element limits a rule to one family, so a PETG "Matte
+ * Black" lands in PETG Matte rather than PLA Matte.
  */
 const RANGES = {
   'Bambu Lab': [
+    [/^Matte /i, 'PETG Matte', true, 'PETG'],
     [/^Matte /i, 'PLA Matte', true],
     [/^Silk\+ /i, 'PLA Silk+', true],
     [/^Silk /i, 'PLA Silk+', true],
@@ -110,7 +113,8 @@ function normalise(entry) {
   // already named the range knows better than these rules do.
   const bare = /^(PLA|PETG|PLA\+|ABS|ASA|TPU)$/i.test(material);
   if (bare) {
-    for (const [test, range, cut] of RANGES[brand] ?? []) {
+    for (const [test, range, cut, family] of RANGES[brand] ?? []) {
+      if (family && family.toLowerCase() !== material.toLowerCase()) continue;
       if (!test.test(color)) continue;
       material = range;
       if (cut) color = color.replace(test, '').trim();
