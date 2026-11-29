@@ -43,6 +43,7 @@ SOURCES = [
     ("PLA Marble", CDN % ("7", "89394d4bbaff4f519bf5b9c3e7c7fcac", "PLA_Marble_Hex_Code_Table.pdf")),
     ("PLA-CF", CDN % ("1", "e21002baf7b948098d1936d0a04d238a", "PLA-CF_Hex_Code_Table.pdf")),
     ("PETG Basic", CDN % ("2", "d2138ff5c32b4b2896f60508df9a27bf", "PETG_Basic_Hex_Code_Table.pdf")),
+    ("PETG Matte", CDN % ("7", "9b109944ad61471eb35d46e6263a28ff", "Bambu_PETG_Matte_Hex_Code_Table.pdf")),
     ("PETG Translucent", CDN % ("7", "5c46875459bc4a27986707f49560a961", "PETG_Translucent_Hex_Code_Table.pdf")),
     ("PETG-CF", CDN % ("1", "72c1318eb3d943b09d9187ae51737d98", "PETG-CF_Hex_Code_Table.pdf")),
     ("ABS", CDN % ("7", "a7d9f82d874c453cbbc1bb0efb82dd42", "Bambu_ABS_Hex_Code_(1).pdf")),

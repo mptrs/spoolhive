@@ -51,9 +51,9 @@ immediately instead of waiting for a rebuild.
 
 ## The colour catalogue
 
-`src/catalog.generated.json` holds 350 colours with real hex values, so a swatch
-in the app matches what you saw when you bought the filament — 194 Bambu Lab
-across 18 ranges and 156 Elegoo across 16. Only PLA, PETG, TPU and ASA ranges are
+`src/catalog.generated.json` holds 357 colours with real hex values, so a swatch
+in the app matches what you saw when you bought the filament — 199 Bambu Lab
+across 19 ranges and 158 Elegoo across 17. Only PLA, PETG, TPU and ASA ranges are
 kept; `scripts/build-catalog.mjs` cuts the rest, folds duplicate ranges and
 spellings together, and adds the hand-kept colours in `data/catalog-extra.json`
 (Elegoo's own table has no "Transparent", for one).
@@ -103,7 +103,7 @@ Regenerate it with:
 ```bash
 node scripts/build-catalog.mjs              # rebuild from data/catalog-raw.json
 node scripts/build-catalog.mjs --refresh    # re-pull elegoo.com, SpoolmanDB, filamentcolors
-python3 scripts/fetch-bambu-pdfs.py         # re-parse Bambu's 20 PDFs (needs pypdf)
+python3 scripts/fetch-bambu-pdfs.py         # re-parse Bambu's 24 PDFs (needs pypdf)
 ```
 
 Anything not in the catalogue goes in by hand with a colour picker.
