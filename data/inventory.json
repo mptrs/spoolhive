@@ -20,6 +20,23 @@
     {
       "brand": "Bambu Lab",
       "material": "PETG Matte",
+      "colorName": "White",
+      "hex": "#FFFFFF",
+      "form": "spool",
+      "mounted": false,
+      "netWeightG": 1000,
+      "remainingPct": 100,
+      "sealed": true,
+      "dryState": "dry",
+      "location": {
+        "kind": "storage"
+      },
+      "id": "1aeaec07-b862-462f-bcf3-c9348462b952",
+      "addedAt": "2026-11-29T11:12:37.462Z"
+    },
+    {
+      "brand": "Bambu Lab",
+      "material": "PETG Matte",
       "colorName": "Baby Blue",
       "hex": "#B9D9EB",
       "form": "spool",
@@ -869,6 +886,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-11-29T11:12:25.825Z",
+  "updatedAt": "2026-11-29T11:12:37.462Z",
   "resealBags": 10
 }
