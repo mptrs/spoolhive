@@ -19,6 +19,23 @@
   "spools": [
     {
       "brand": "Bambu Lab",
+      "material": "PLA Matte",
+      "colorName": "Charcoal",
+      "hex": "#000000",
+      "form": "refill",
+      "mounted": false,
+      "netWeightG": 1000,
+      "remainingPct": 100,
+      "sealed": true,
+      "dryState": "dry",
+      "location": {
+        "kind": "storage"
+      },
+      "id": "acfb9370-f4d9-4ae0-934c-f3436ace726e",
+      "addedAt": "2026-11-29T11:38:46.015Z"
+    },
+    {
+      "brand": "Bambu Lab",
       "material": "PETG Matte",
       "colorName": "Black",
       "hex": "#000000",
@@ -971,6 +988,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-11-29T11:38:06.395Z",
+  "updatedAt": "2026-11-29T11:38:46.015Z",
   "resealBags": 10
 }
