@@ -35,19 +35,29 @@ export function Reels({ spools }: { spools: Spool[] }): JSX.Element {
   );
 }
 
-export function SearchField({ value, onInput }: { value: string; onInput: (q: string) => void }): JSX.Element {
+export function SearchField({
+  value,
+  onInput,
+  label = 'Search filament',
+  placeholder = 'Search colour, brand, material',
+}: {
+  value: string;
+  onInput: (q: string) => void;
+  label?: string;
+  placeholder?: string;
+}): JSX.Element {
   return (
     <div class="searchfield">
       <Icon name="search" size={16} />
       <label class="sr-only" for="q">
-        Search filament
+        {label}
       </label>
       <input
         id="q"
         type="search"
         value={value}
         onInput={(e) => onInput((e.target as HTMLInputElement).value)}
-        placeholder="Search colour, brand, material"
+        placeholder={placeholder}
       />
     </div>
   );
