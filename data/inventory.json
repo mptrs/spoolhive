@@ -144,7 +144,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 98,
+      "remainingPct": 82,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -1091,6 +1091,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-11-29T16:29:59.935Z",
+  "updatedAt": "2026-11-29T17:17:31.318Z",
   "resealBags": 10
 }
