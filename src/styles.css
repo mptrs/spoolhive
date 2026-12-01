@@ -517,3 +517,38 @@ textarea.field { resize: vertical; min-height: 66px; }
   .screen--embedded { min-height: 100%; --gx: 28px; }
   .screen--embedded .screen__body { padding-top: 32px; }
 }
+
+/* ---------- spool history ---------- */
+
+/* Sits right under Print done, so it reads as part of it. */
+.lastlogged { display: flex; align-items: center; gap: 8px; margin-top: -14px; font-size: 12px; color: var(--faint); }
+.lastlogged__g { color: var(--text-2); }
+.lastlogged__link { min-height: 32px; padding: 0 2px; border: 0; background: none; color: var(--accent); font-size: 12.5px; }
+
+.sheet {
+  width: min(100%, 560px);
+  max-width: none;
+  max-height: min(80dvh, 720px);
+  margin: auto auto 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+.sheet::backdrop { background: rgba(5, 6, 8, 0.62); }
+.sheet__body { padding: 14px 20px calc(20px + env(safe-area-inset-bottom)); }
+.sheet__head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.sheet__head h2 { margin: 0; font-family: var(--display); font-size: 18px; font-weight: 600; }
+
+.history { list-style: none; margin: 0; padding: 0; }
+.history__row { display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.history__row:last-child { border-bottom: 0; }
+.history__time { flex: 0 0 auto; min-width: 92px; font-size: 11.5px; color: var(--faint); }
+.history__what { color: var(--text-2); }
+.history__grams { color: var(--red-text); }
+.history__left { font-size: 11.5px; color: var(--faint); }
+.history__note { display: block; font-size: 11.5px; color: var(--faint); }
+.history__row[data-undone] .history__what { color: var(--ghost); }
+.history__row[data-undone] .history__grams { color: var(--ghost); text-decoration: line-through; }

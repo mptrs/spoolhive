@@ -7,6 +7,8 @@ import { bagsInUse, canBag, freeBags, isLoaded, locationText, needsSpool, remain
 import { BackButton, Icon, Note, SpoolDisc } from '../components/ui';
 import { deleteSpool, markEmpty, mountRefill, recordPrint, returnEmptySpool, setInBag, setSealed, unloadSpool } from '../lib/actions';
 import { shortDate } from '../lib/util';
+import { entryTime, lastPrint } from '../lib/history';
+import { HistorySheet } from '../components/HistorySheet';
 
 function levelColour(pct: number): string {
   return pct <= 15 ? 'var(--red)' : pct <= 30 ? 'var(--accent)' : 'var(--green)';
@@ -18,7 +20,7 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
   const writable = canEdit(app);
   const spool = inv.spools.find((s) => s.id === id);
   const [grams, setGrams] = useState('');
-  const [lastPrint, setLastPrint] = useState<number | null>(null);
+  const [showHistory, setShowHistory] = useState(false);
   // A regular spool that just ran out: only the user knows whether its spool is reusable.
   const [askReusable, setAskReusable] = useState(false);
 
@@ -43,6 +45,7 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
   const used = Number(grams);
   const canSubtract = used > 0 && Number.isFinite(used);
   const grounded = needsSpool(spool);
+  const printed = lastPrint(spool);
   // A refill always sits on a reusable spool, which goes back to the pool by itself.
   const asksOnEmpty = spool.form === 'spool' && pct > 0;
 
@@ -52,7 +55,6 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
     const runsOut = spool.netWeightG > 0 && remainingGrams(spool) - used < spool.netWeightG / 200;
     recordPrint(spool.id, used);
     if (asksOnEmpty && runsOut) setAskReusable(true);
-    setLastPrint(used);
     setGrams('');
   };
 
@@ -140,9 +142,27 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
                 <Icon name="check" size={22} />
               </button>
             </div>
-            {lastPrint !== null && <span class="muted" style={{ fontSize: '12px' }}>Last print: −{lastPrint} g</span>}
           </form>
         )}
+
+        {/* The quick answer to "did I already log that print?", right under where you log it. */}
+        {(spool.history?.length ?? 0) > 0 && (
+          <div class="lastlogged">
+            <span class="grow">
+              {printed ? (
+                <>
+                  Last print: <span class="mono lastlogged__g">−{Math.round(printed.grams ?? 0)}{'\u202F'}g</span> {entryTime(printed.at).toLowerCase()}
+                </>
+              ) : (
+                'No prints logged yet'
+              )}
+            </span>
+            <button type="button" class="lastlogged__link" onClick={() => setShowHistory(true)}>
+              History
+            </button>
+          </div>
+        )}
+        {showHistory && <HistorySheet inv={inv} spool={spool} writable={writable} onClose={() => setShowHistory(false)} />}
 
         <div class="detailrows">
           {isLoaded(spool) ? (
