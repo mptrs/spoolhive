@@ -1,4 +1,5 @@
-import type { Inventory } from './types';
+import type { HistoryEntry, Inventory } from './types';
+import { mergeHistory } from './history';
 
 /**
  * Three-way merge of the inventory, for when another device pushed while this
@@ -12,6 +13,7 @@ import type { Inventory } from './types';
  * When both sides changed the same field:
  *  - Filament levels and counters add up: a print on each device both used
  *    filament, so both drops count.
+ *  - A spool's history keeps the entries from both sides.
  *  - Anything else keeps this device's value, since that is the edit the
  *    person here just made.
  *
@@ -82,7 +84,9 @@ function mergeFields<T extends Item>(b: T, l: T, r: T, additive: string[]): T {
     const lv = lf[key];
     const rv = rf[key];
     let v: unknown;
-    if (same(lv, bv)) v = rv;
+    // A log both sides added to: keep every entry, or a print logged on one device vanishes.
+    if (key === 'history' && !same(lv, rv)) v = mergeHistory(lv as HistoryEntry[] | undefined, rv as HistoryEntry[] | undefined);
+    else if (same(lv, bv)) v = rv;
     else if (same(rv, bv) || same(lv, rv)) v = lv;
     else if (additive.includes(key) && typeof bv === 'number' && typeof lv === 'number' && typeof rv === 'number') {
       v = addDeltas(bv, lv, rv);

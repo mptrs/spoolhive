@@ -1,5 +1,6 @@
-import { mutate } from './store';
-import { canBag, freeBags, totalSlots, type Inventory, type Location, type Printer, type Spool } from './types';
+import { getState, mutate } from './store';
+import { logEvent } from './history';
+import { canBag, freeBags, totalSlots, type HistoryEntry, type Inventory, type Location, type Printer, type Spool } from './types';
 import { newId } from './util';
 
 /**
@@ -130,9 +131,37 @@ export function recordPrint(id: string, grams: number): void {
     }
     const left = (spool.netWeightG * spool.remainingPct) / 100 - grams;
     spool.remainingPct = Math.max(0, (left / spool.netWeightG) * 100);
+    logEvent(spool, 'print', new Date().toISOString(), { grams, leftG: Math.max(0, Math.round(left)) });
     // Stored levels are whole percents, so below half a percent it is gone.
     if (spool.remainingPct < 0.5) runOut(inv, spool);
   }, `Print used ${Math.round(grams)} g`);
+}
+
+/**
+ * A print can be taken back, for when it was logged twice or on the wrong spool.
+ * A refill that ran out gave its reusable spool back, so it needs one again.
+ */
+export function canUndoPrint(inv: Inventory, spool: Spool, e: HistoryEntry): boolean {
+  if (e.kind !== 'print' || e.undone || !(e.grams && e.grams > 0) || spool.netWeightG <= 0) return false;
+  const lostItsSpool = spool.form === 'refill' && !spool.mounted && spool.remainingPct === 0;
+  return !lostItsSpool || inv.emptySpools > 0;
+}
+
+export function undoPrint(spoolId: string, entryId: string): void {
+  const entry = getState().inv.spools.find((s) => s.id === spoolId)?.history?.find((e) => e.id === entryId);
+  if (!entry?.grams) return;
+  const grams = entry.grams;
+  mutate((inv) => {
+    const spool = inv.spools.find((s) => s.id === spoolId);
+    const e = spool?.history?.find((x) => x.id === entryId);
+    if (!spool || !e || !canUndoPrint(inv, spool, e)) return;
+    if (spool.form === 'refill' && !spool.mounted && spool.remainingPct === 0) {
+      spool.mounted = true;
+      inv.emptySpools -= 1;
+    }
+    spool.remainingPct = Math.min(100, spool.remainingPct + (grams / spool.netWeightG) * 100);
+    e.undone = true;
+  }, `Undo print of ${Math.round(grams)} g`);
 }
 
 /** Opening a spool is what lets it have a level, a dry state and a location. */

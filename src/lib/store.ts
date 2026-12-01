@@ -3,6 +3,7 @@ import { reconcile, type Inventory } from './types';
 import { detectRepo, emptyInventory, readToken, writeToken, type RepoRef } from './config';
 import { ConflictError, MissingFileError, fetchInventory, fetchInventoryAt, pushInventory } from './github';
 import { mergeInventory } from './merge';
+import { logChanges } from './history';
 
 const CACHE_KEY = 'fm.cache';
 const PUSH_DELAY_MS = 1500;
@@ -100,6 +101,7 @@ export function mutate(fn: (draft: Inventory) => void, message = 'Update invento
   fn(next);
   reconcile(next);
   next.updatedAt = new Date().toISOString();
+  logChanges(state.inv, next, next.updatedAt);
   set({ inv: next, pending: state.pending + 1, conflict: false }, true);
   schedulePush(message);
 }

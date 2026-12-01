@@ -38,6 +38,34 @@ export interface Spool {
   location: Location;
   notes?: string;
   addedAt: string;
+  /** What happened to this spool, oldest first. Older spools start without one. */
+  history?: HistoryEntry[];
+}
+
+export type HistoryKind =
+  | 'added'
+  | 'print'
+  | 'loaded'
+  | 'unloaded'
+  | 'opened'
+  | 'sealed'
+  | 'mounted'
+  | 'empty'
+  | 'bagged'
+  | 'unbagged';
+
+export interface HistoryEntry {
+  id: string;
+  at: string;
+  kind: HistoryKind;
+  /** `print`: the grams it used. */
+  grams?: number;
+  /** `print`: the grams left right after it. */
+  leftG?: number;
+  /** `loaded`: where it went. */
+  location?: Location;
+  /** `print`: taken back, and the grams added back on. */
+  undone?: boolean;
 }
 
 export interface Inventory {
