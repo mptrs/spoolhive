@@ -502,9 +502,7 @@
       "sealed": false,
       "dryState": "dry",
       "location": {
-        "kind": "ams",
-        "printer": "maker-bee",
-        "slot": 1
+        "kind": "storage"
       },
       "id": "ebf8ade7-7c48-4d20-a904-0c461587d603",
       "addedAt": "2026-09-28T21:31:42.044Z",
@@ -1091,6 +1089,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-12-01T13:11:14.068Z",
+  "updatedAt": "2026-12-01T13:26:18.383Z",
   "resealBags": 10
 }
