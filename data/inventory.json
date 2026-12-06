@@ -359,12 +359,18 @@
       "sealed": false,
       "dryState": "dry",
       "location": {
-        "kind": "direct",
-        "printer": "maker-ant"
+        "kind": "storage"
       },
       "id": "1b2e4de2-c707-40f3-9efa-e30a86c85649",
       "addedAt": "2026-11-13T19:22:25.603Z",
-      "openedAt": "2026-11-15T10:04:16.089Z"
+      "openedAt": "2026-11-15T10:04:16.089Z",
+      "history": [
+        {
+          "id": "63dd2936-a444-47c0-81e9-88b1d1b8d05a",
+          "at": "2026-12-06T14:07:45.537Z",
+          "kind": "unloaded"
+        }
+      ]
     },
     {
       "brand": "Bambu Lab",
@@ -450,9 +456,7 @@
       "openedAt": "2026-09-28T21:35:25.782Z",
       "dryState": "dry",
       "location": {
-        "kind": "ams",
-        "printer": "maker-bee",
-        "slot": 4
+        "kind": "storage"
       },
       "id": "f8ed0b79-9a76-4f5e-85b3-067d64c2a251",
       "addedAt": "2026-09-28T21:35:25.784Z",
@@ -471,6 +475,11 @@
           "kind": "print",
           "grams": 35,
           "leftG": 25
+        },
+        {
+          "id": "5a71377e-cf15-451d-9074-3c8e7ff913aa",
+          "at": "2026-12-06T14:07:44.563Z",
+          "kind": "unloaded"
         }
       ]
     },
@@ -1153,6 +1162,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-12-06T13:33:05.332Z",
+  "updatedAt": "2026-12-06T14:07:45.537Z",
   "resealBags": 10
 }
