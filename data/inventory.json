@@ -144,13 +144,11 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 9,
+      "remainingPct": 0,
       "sealed": false,
       "dryState": "dry",
       "location": {
-        "kind": "ams",
-        "printer": "maker-bee",
-        "slot": 3
+        "kind": "storage"
       },
       "id": "5a42e2b0-3364-4219-b25d-26c0249d1173",
       "addedAt": "2026-11-29T11:14:16.776Z",
@@ -190,6 +188,23 @@
           "kind": "print",
           "grams": 20,
           "leftG": 90
+        },
+        {
+          "id": "b165dc8a-a751-40f8-9ad3-2d12e7323d29",
+          "at": "2026-12-12T14:17:46.243Z",
+          "kind": "print",
+          "grams": 88,
+          "leftG": 2
+        },
+        {
+          "id": "d0488909-2498-4416-9030-8feccad006b1",
+          "at": "2026-12-12T14:17:46.243Z",
+          "kind": "unloaded"
+        },
+        {
+          "id": "17d5257c-6d75-4f16-8717-4ffbf2916fea",
+          "at": "2026-12-12T14:17:46.243Z",
+          "kind": "empty"
         }
       ]
     },
@@ -1241,6 +1256,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-12-12T09:55:56.067Z",
+  "updatedAt": "2026-12-12T14:17:46.243Z",
   "resealBags": 10
 }
