@@ -1,9 +1,10 @@
 import type { JSX } from 'preact';
+import { useState } from 'preact/hooks';
 import { canEdit, useApp } from '../lib/store';
 import { href } from '../lib/router';
-import { needsSpool, totalSlots, type Printer, type Spool } from '../lib/types';
+import { isEmpty, needsSpool, totalSlots, type Printer, type Spool } from '../lib/types';
 import { Icon, Note, SpoolDisc, TabBar, pctColor } from '../components/ui';
-import { unloadSpool } from '../lib/actions';
+import { returnEmptySpool, unloadSpool } from '../lib/actions';
 import { relativeTime } from '../lib/util';
 import { colourGroups } from '../lib/stock';
 
@@ -13,6 +14,14 @@ export function Printers(): JSX.Element {
   const app = useApp();
   const { inv, pending, syncing, online, lastSync } = app;
   const writable = canEdit(app);
+  // A regular spool taken out empty: was its spool reusable? Same question as on the spool page.
+  const [askReusable, setAskReusable] = useState<string | null>(null);
+
+  const eject = (spool: Spool): void => {
+    const asks = spool.form === 'spool' && isEmpty(spool);
+    unloadSpool(spool.id);
+    setAskReusable(asks ? spool.colorName : null);
+  };
 
   const loaded = inv.spools.filter((s) => s.location.kind !== 'storage');
   // Low means no sealed spare of that colour either - a nearly empty roll with a fresh one on the shelf is just a swap.
@@ -54,6 +63,27 @@ export function Printers(): JSX.Element {
           </Note>
         )}
 
+        {writable && askReusable && (
+          <Note>
+            <span style={{ display: 'block' }}>{askReusable} is empty. Was it on a reusable spool?</span>
+            <span class="row" style={{ gap: '8px', marginTop: '10px' }}>
+              <button
+                type="button"
+                class="btn btn--row"
+                onClick={() => {
+                  returnEmptySpool();
+                  setAskReusable(null);
+                }}
+              >
+                Yes, keep the spool
+              </button>
+              <button type="button" class="btn btn--ghost btn--row" onClick={() => setAskReusable(null)}>
+                No
+              </button>
+            </span>
+          </Note>
+        )}
+
         {inv.printers.length === 0 && (
           <div class="card">
             <div style={{ fontSize: '14px', fontWeight: 600 }}>No printers yet</div>
@@ -72,7 +102,7 @@ export function Printers(): JSX.Element {
 
         <div class="printers">
           {inv.printers.map((p) => (
-            <PrinterCard key={p.id} printer={p} spools={inv.spools} writable={writable} />
+            <PrinterCard key={p.id} printer={p} spools={inv.spools} writable={writable} onEject={eject} />
           ))}
         </div>
 
@@ -114,10 +144,12 @@ function PrinterCard({
   printer,
   spools,
   writable,
+  onEject,
 }: {
   printer: Printer;
   spools: Spool[];
   writable: boolean;
+  onEject: (spool: Spool) => void;
 }): JSX.Element {
   const count = totalSlots(printer);
   const slots = Array.from({ length: count }, (_, i) => {
@@ -146,7 +178,7 @@ function PrinterCard({
 
       <div class="grid-slots" data-single={count === 1}>
         {slots.map((spool, i) => (
-          <SlotTile key={i} printer={printer} slot={i + 1} spool={spool} writable={writable} />
+          <SlotTile key={i} printer={printer} slot={i + 1} spool={spool} writable={writable} onEject={onEject} />
         ))}
       </div>
     </section>
@@ -158,11 +190,13 @@ function SlotTile({
   slot,
   spool,
   writable,
+  onEject,
 }: {
   printer: Printer;
   slot: number;
   spool?: Spool;
   writable: boolean;
+  onEject: (spool: Spool) => void;
 }): JSX.Element {
   const tag = printer.amsUnits > 0 ? `A${slot}` : 'Direct';
 
@@ -205,7 +239,7 @@ function SlotTile({
         <div class="row" style={{ gap: '7px', marginTop: '9px' }}>
           <span class="mono slot__tag grow">{tag}</span>
           <span class="mono" style={{ fontSize: '10.5px', color: pctColor(spool.remainingPct) }}>
-            {spool.remainingPct}%
+            {isEmpty(spool) ? 'empty' : `${spool.remainingPct}%`}
           </span>
         </div>
       </a>
@@ -215,7 +249,7 @@ function SlotTile({
           class="slot__eject"
           aria-label={`Unload ${spool.colorName} from ${printer.name} ${tag}`}
           title="Unload to storage"
-          onClick={() => unloadSpool(spool.id)}
+          onClick={() => onEject(spool)}
         >
           <Icon name="eject" size={15} />
         </button>

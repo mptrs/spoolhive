@@ -1,6 +1,6 @@
 import { getState, mutate } from './store';
 import { logEvent } from './history';
-import { canBag, freeBags, totalSlots, type HistoryEntry, type Inventory, type Location, type Printer, type Spool } from './types';
+import { canBag, freeBags, isEmpty, totalSlots, type HistoryEntry, type Inventory, type Location, type Printer, type Spool } from './types';
 import { newId } from './util';
 
 /**
@@ -76,11 +76,16 @@ export function setLocation(id: string, location: Location): void {
   mutate((inv) => place(inv, id, location), 'Move spool');
 }
 
-/** Takes a spool out of a printer or AMS slot and back to storage. */
+/**
+ * Takes a spool out of a printer or AMS slot and back to storage. One that a
+ * print ran down to nothing is used up once it comes out.
+ */
 export function unloadSpool(id: string): void {
   mutate((inv) => {
     const spool = inv.spools.find((s) => s.id === id);
-    if (spool) spool.location = { kind: 'storage' };
+    if (!spool) return;
+    if (isEmpty(spool)) runOut(inv, spool);
+    else spool.location = { kind: 'storage' };
   }, 'Unload spool');
 }
 
@@ -119,6 +124,8 @@ export function returnEmptySpool(): void {
  * A print used `grams` of this spool - the weight Bambu Studio shows for it.
  * Printing is the only thing that uses filament up, so it is the only way the
  * level goes down. Printing from a sealed spool means it has been opened.
+ * Running it down to nothing leaves it where it is: taking it out of the printer
+ * stays your call, with Unload or Mark empty.
  */
 export function recordPrint(id: string, grams: number): void {
   if (!(grams > 0)) return;
@@ -133,7 +140,7 @@ export function recordPrint(id: string, grams: number): void {
     spool.remainingPct = Math.max(0, (left / spool.netWeightG) * 100);
     logEvent(spool, 'print', new Date().toISOString(), { grams, leftG: Math.max(0, Math.round(left)) });
     // Stored levels are whole percents, so below half a percent it is gone.
-    if (spool.remainingPct < 0.5) runOut(inv, spool);
+    if (spool.remainingPct < 0.5) spool.remainingPct = 0;
   }, `Print used ${Math.round(grams)} g`);
 }
 

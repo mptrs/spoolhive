@@ -112,6 +112,11 @@ export function needsSpool(s: Spool): boolean {
   return s.form === 'refill' && !s.mounted && s.remainingPct > 0;
 }
 
+/** Opened and nothing left on it. It stays in the inventory so Reorder still sees it. */
+export function isEmpty(s: Spool): boolean {
+  return !s.sealed && s.remainingPct === 0;
+}
+
 export function bagsInUse(inv: Inventory): number {
   return inv.spools.filter((s) => s.inBag).length;
 }

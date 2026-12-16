@@ -5,7 +5,7 @@ import { href, navigate } from '../lib/router';
 import { colourGroups, matchesGroup, productLines, type ColourGroup, type ProductLine } from '../lib/stock';
 import { finishName } from '../lib/catalog';
 import { Reels, SearchField } from '../components/stock';
-import { needsSpool } from '../lib/types';
+import { isEmpty, needsSpool } from '../lib/types';
 import { Icon, SpoolDisc, TabBar } from '../components/ui';
 import { SpoolDetail } from './SpoolDetail';
 import { useHeaderHeight, useWide } from '../lib/viewport';
@@ -43,6 +43,7 @@ export function Inventory({ selected }: { selected: string | null }): JSX.Elemen
   );
 
   const sealed = inv.spools.filter((s) => s.sealed).length;
+  const empty = inv.spools.filter(isEmpty).length;
   const grams = inv.spools.reduce((sum, s) => sum + (s.netWeightG * s.remainingPct) / 100, 0);
 
   const list = (
@@ -50,7 +51,7 @@ export function Inventory({ selected }: { selected: string | null }): JSX.Elemen
       <header ref={header} class="topbar" style={{ display: 'block', borderBottom: '1px solid var(--line-soft)' }}>
         <h1 style={{ margin: 0 }}>Inventory</h1>
         <div class="mono" style={{ fontSize: '11.5px', color: 'var(--faint)', marginTop: '3px' }}>
-          {inv.spools.length} spools · {sealed} sealed · {inv.spools.length - sealed} open · ≈ {(grams / 1000).toFixed(1)} kg
+          {inv.spools.length} spools · {sealed} sealed · {inv.spools.length - sealed - empty} open{empty ? ` · ${empty} empty` : ''} · ≈ {(grams / 1000).toFixed(1)} kg
         </div>
 
         {lowCount > 0 && (
@@ -210,16 +211,20 @@ function FamTile({ name, count, on, onClick }: { name: string; count: number; on
 }
 
 function lineSummary(l: ProductLine): string {
-  const open = l.spools - l.sealed;
-  return [`${l.spools} ${l.spools === 1 ? 'spool' : 'spools'}`, l.sealed ? `${l.sealed} sealed` : '', open ? `${open} open` : ''].filter(Boolean).join(' · ');
+  const empty = l.groups.reduce((n, g) => n + g.empty, 0);
+  const open = l.spools - l.sealed - empty;
+  return [`${l.spools} ${l.spools === 1 ? 'spool' : 'spools'}`, l.sealed ? `${l.sealed} sealed` : '', open ? `${open} open` : '', empty ? `${empty} empty` : '']
+    .filter(Boolean)
+    .join(' · ');
 }
 
 function summary(g: ColourGroup): string {
-  const open = g.spools.length - g.sealed;
+  const open = g.spools.length - g.sealed - g.empty;
   const parts = [];
   if (g.sealed) parts.push(`${g.sealed} sealed`);
   if (open === 1) parts.push(`1 open at ${Math.round(g.openPct)}%`);
   else if (open > 1) parts.push(`${open} open`);
+  if (g.empty) parts.push(`${g.empty} empty`);
   return parts.join(', ');
 }
 

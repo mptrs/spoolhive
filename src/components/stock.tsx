@@ -1,5 +1,5 @@
 import type { JSX } from 'preact';
-import { needsSpool, type Spool } from '../lib/types';
+import { isEmpty, needsSpool, type Spool } from '../lib/types';
 import type { Family } from '../lib/stock';
 import { Icon } from './ui';
 
@@ -25,7 +25,7 @@ export function Reels({ spools }: { spools: Spool[] }): JSX.Element {
           // A refill with no spool yet is a loose coil: smaller, centred.
           <span key={s.id} class={needsSpool(s) ? 'reel reel--sealed reel--refill' : 'reel reel--sealed'} />
         ) : (
-          <span key={s.id} class={['reel', s.inBag && 'reel--bagged', s.form === 'refill' && s.mounted && 'reel--reusable'].filter(Boolean).join(' ')}>
+          <span key={s.id} class={['reel', isEmpty(s) && 'reel--empty', s.inBag && 'reel--bagged', s.form === 'refill' && s.mounted && 'reel--reusable'].filter(Boolean).join(' ')}>
             <span style={{ height: `${Math.max(s.remainingPct, 4)}%`, background: levelColour(s.remainingPct) }} />
           </span>
         ),

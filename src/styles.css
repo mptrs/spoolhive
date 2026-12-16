@@ -363,6 +363,8 @@ textarea.field { resize: vertical; min-height: 66px; }
 .reel span { display: block; width: 100%; }
 .reel--sealed { border: 1px solid var(--green); background: rgba(79, 180, 119, 0.35); }
 /* An opened spool resealed in a bag: dashed, like a zip seal, around its normal level. */
+.reel--empty { background: transparent; border: 1px dashed var(--faint); }
+.reel--empty span { display: none; }
 .reel--bagged { outline: 1px dashed var(--text-2); outline-offset: 1px; }
 /* A refill on a reusable spool: a hub dot in the middle, like the spool's core. */
 .reel--reusable { position: relative; }
