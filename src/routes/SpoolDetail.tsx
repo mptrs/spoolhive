@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { canEdit, useApp } from '../lib/store';
 import { back, href, navigate } from '../lib/router';
 import { colourGroups, groupKey } from '../lib/stock';
-import { bagsInUse, canBag, freeBags, isLoaded, locationText, needsSpool, remainingGrams } from '../lib/types';
+import { bagsInUse, canBag, freeBags, isEmpty, isLoaded, locationText, needsSpool, remainingGrams } from '../lib/types';
 import { BackButton, Icon, Note, SpoolDisc } from '../components/ui';
 import { deleteSpool, markEmpty, mountRefill, recordPrint, returnEmptySpool, setInBag, setSealed, unloadSpool } from '../lib/actions';
 import { shortDate } from '../lib/util';
@@ -47,14 +47,14 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
   const grounded = needsSpool(spool);
   const printed = lastPrint(spool);
   // A refill always sits on a reusable spool, which goes back to the pool by itself.
-  const asksOnEmpty = spool.form === 'spool' && pct > 0;
+  // A print can run a spool down while it stays loaded; it is only used up once it comes out.
+  const asksOnEmpty = spool.form === 'spool' && (pct > 0 || isLoaded(spool));
+  const empty = isEmpty(spool);
 
   const submit = (e: Event): void => {
     e.preventDefault();
     if (!canSubtract) return;
-    const runsOut = spool.netWeightG > 0 && remainingGrams(spool) - used < spool.netWeightG / 200;
     recordPrint(spool.id, used);
-    if (asksOnEmpty && runsOut) setAskReusable(true);
     setGrams('');
   };
 
@@ -97,7 +97,7 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
                   }}
                 >
                   <SpoolDisc hex={s.hex} hexes={s.hexes} pct={s.remainingPct} reusable={s.form === 'refill' && s.mounted} size={18} />
-                  {s.sealed ? 'sealed' : `${s.remainingPct}%`}
+                  {s.sealed ? 'sealed' : isEmpty(s) ? 'empty' : `${s.remainingPct}%`}
                   {isLoaded(s) && <Icon name="loaded" size={13} />}
                 </a>
               ))}
@@ -111,7 +111,7 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
               {pct}%
             </span>
             <span style={{ fontSize: '14px', color: 'var(--dim)' }}>
-              {spool.sealed ? 'sealed, full' : `≈ ${remainingGrams(spool)} g left`}
+              {spool.sealed ? 'sealed, full' : empty ? (isLoaded(spool) ? 'empty, still loaded' : 'empty') : `≈ ${remainingGrams(spool)} g left`}
             </span>
           </div>
           <div style={{ height: '8px', borderRadius: '4px', background: 'var(--surface-3)', overflow: 'hidden' }}>
@@ -172,7 +172,14 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
               </span>
               <span class="grow">{locationText(inv, spool.location)}</span>
               {writable && (
-                <button type="button" class="btn btn--ghost btn--row" onClick={() => unloadSpool(spool.id)}>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--row"
+                  onClick={() => {
+                    unloadSpool(spool.id);
+                    if (empty && asksOnEmpty) setAskReusable(true);
+                  }}
+                >
                   Take out
                 </button>
               )}

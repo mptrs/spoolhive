@@ -1,6 +1,6 @@
 import type { JSX } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
-import { needsSpool, type Spool } from '../lib/types';
+import { isEmpty, needsSpool, type Spool } from '../lib/types';
 import { matchesGroup, type ColourGroup, type ProductLine } from '../lib/stock';
 import { finishName } from '../lib/catalog';
 import { Icon } from './ui';
@@ -27,7 +27,7 @@ export function Reels({ spools }: { spools: Spool[] }): JSX.Element {
           // A refill with no spool yet is a loose coil: smaller, centred.
           <span key={s.id} class={needsSpool(s) ? 'reel reel--sealed reel--refill' : 'reel reel--sealed'} />
         ) : (
-          <span key={s.id} class={['reel', s.inBag && 'reel--bagged', s.form === 'refill' && s.mounted && 'reel--reusable'].filter(Boolean).join(' ')}>
+          <span key={s.id} class={['reel', isEmpty(s) && 'reel--empty', s.inBag && 'reel--bagged', s.form === 'refill' && s.mounted && 'reel--reusable'].filter(Boolean).join(' ')}>
             <span style={{ height: `${Math.max(s.remainingPct, 4)}%`, background: levelColour(s.remainingPct) }} />
           </span>
         ),
@@ -143,10 +143,11 @@ function FamTile({ name, count, on, onClick }: { name: string; count: number; on
 
 /** "2 sealed, 1 open at 40%": a colour's stock at a glance. */
 export function groupSummary(g: ColourGroup): string {
-  const open = g.spools.length - g.sealed;
+  const open = g.spools.length - g.sealed - g.empty;
   const parts = [];
   if (g.sealed) parts.push(`${g.sealed} sealed`);
   if (open === 1) parts.push(`1 open at ${Math.round(g.openPct)}%`);
   else if (open > 1) parts.push(`${open} open`);
+  if (g.empty) parts.push(`${g.empty} empty`);
   return parts.join(', ');
 }

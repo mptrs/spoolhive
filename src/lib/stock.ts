@@ -1,4 +1,4 @@
-import { isLoaded, type Spool } from './types';
+import { isEmpty, isLoaded, type Spool } from './types';
 
 /** No sealed spare and this much (in % of one spool) left across the open ones: order now. */
 export const LOW_PCT = 30;
@@ -22,9 +22,11 @@ export interface ColourGroup {
   colorName: string;
   hex: string;
   hexes?: string[];
-  /** Loaded first, then fullest open, then sealed. */
+  /** Loaded first, then fullest open, then sealed, then used up. */
   spools: Spool[];
   sealed: number;
+  /** Opened and used up; kept so you can see them and reorder. */
+  empty: number;
   /** What is left on the open spools together, in % of one spool. */
   openPct: number;
   loaded: boolean;
@@ -63,7 +65,8 @@ export function colourGroups(spools: Spool[]): ColourGroup[] {
     const open = members.filter((s) => !s.sealed);
     const sealed = members.length - open.length;
     const openPct = open.reduce((sum, s) => sum + s.remainingPct, 0);
-    const rank = (s: Spool): number => (isLoaded(s) ? 0 : s.sealed ? 2 : 1);
+    // Used-up spools go last, so the colour opens on one you can still print with.
+    const rank = (s: Spool): number => (isLoaded(s) ? 0 : s.sealed ? 2 : isEmpty(s) ? 3 : 1);
     return {
       key,
       brand: first.brand,
@@ -73,6 +76,7 @@ export function colourGroups(spools: Spool[]): ColourGroup[] {
       hexes: first.hexes,
       spools: [...members].sort((a, b) => rank(a) - rank(b) || b.remainingPct - a.remainingPct),
       sealed,
+      empty: members.filter(isEmpty).length,
       openPct,
       loaded: members.some(isLoaded),
       low: sealed === 0 && openPct <= LOW_PCT,
