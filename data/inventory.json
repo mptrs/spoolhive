@@ -144,17 +144,69 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 53,
+      "remainingPct": 0,
       "sealed": false,
       "dryState": "dry",
       "location": {
-        "kind": "ams",
-        "printer": "maker-bee",
-        "slot": 3
+        "kind": "storage"
       },
       "id": "5a42e2b0-3364-4219-b25d-26c0249d1173",
       "addedAt": "2026-11-29T11:14:16.776Z",
-      "openedAt": "2026-11-29T14:01:54.490Z"
+      "openedAt": "2026-11-29T14:01:54.490Z",
+      "history": [
+        {
+          "id": "50f77267-2e14-49b3-a69d-4a0e34a76f73",
+          "at": "2026-12-01T19:33:45.096Z",
+          "kind": "print",
+          "grams": 4,
+          "leftG": 526
+        },
+        {
+          "id": "02ae9ab1-db2a-4c9f-bed8-c42eaa2a90d0",
+          "at": "2026-12-02T15:56:23.600Z",
+          "kind": "print",
+          "grams": 165,
+          "leftG": 365
+        },
+        {
+          "id": "7e90b217-f273-461f-91d6-ca51945eb184",
+          "at": "2026-12-02T16:00:45.704Z",
+          "kind": "print",
+          "grams": 20,
+          "leftG": 350
+        },
+        {
+          "id": "51f48ac2-d733-44cd-aaba-5abb0a627cac",
+          "at": "2026-12-04T14:35:30.200Z",
+          "kind": "print",
+          "grams": 245,
+          "leftG": 105
+        },
+        {
+          "id": "0b030677-a8a5-4464-918d-9c4abd684d8b",
+          "at": "2026-12-06T13:33:05.332Z",
+          "kind": "print",
+          "grams": 20,
+          "leftG": 90
+        },
+        {
+          "id": "b165dc8a-a751-40f8-9ad3-2d12e7323d29",
+          "at": "2026-12-12T14:17:46.243Z",
+          "kind": "print",
+          "grams": 88,
+          "leftG": 2
+        },
+        {
+          "id": "d0488909-2498-4416-9030-8feccad006b1",
+          "at": "2026-12-12T14:17:46.243Z",
+          "kind": "unloaded"
+        },
+        {
+          "id": "17d5257c-6d75-4f16-8717-4ffbf2916fea",
+          "at": "2026-12-12T14:17:46.243Z",
+          "kind": "empty"
+        }
+      ]
     },
     {
       "brand": "Bambu Lab",
@@ -215,14 +267,55 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 100,
-      "sealed": true,
+      "remainingPct": 80,
+      "sealed": false,
       "dryState": "dry",
       "location": {
-        "kind": "storage"
+        "kind": "ams",
+        "printer": "maker-bee",
+        "slot": 4
       },
       "id": "734501ed-b2f4-4a40-882f-3e55ada9fb1d",
-      "addedAt": "2026-11-29T11:13:04.366Z"
+      "addedAt": "2026-11-29T11:13:04.366Z",
+      "openedAt": "2026-12-08T13:41:59.078Z",
+      "history": [
+        {
+          "id": "8b18203a-5cb8-4a33-a528-ad70f550382f",
+          "at": "2026-12-08T13:41:59.079Z",
+          "kind": "opened"
+        },
+        {
+          "id": "2a93f44f-6ade-4bbf-9783-d44c7640a9ff",
+          "at": "2026-12-08T13:41:59.079Z",
+          "kind": "loaded",
+          "location": {
+            "kind": "ams",
+            "printer": "maker-bee",
+            "slot": 4
+          }
+        },
+        {
+          "id": "f4fdfd7f-d585-4ea1-b89e-00f431d11831",
+          "at": "2026-12-08T13:42:09.051Z",
+          "kind": "print",
+          "grams": 110,
+          "leftG": 890
+        },
+        {
+          "id": "beb77fef-1a45-4384-83ae-25946158c8cb",
+          "at": "2026-12-08T13:42:31.605Z",
+          "kind": "print",
+          "grams": 12,
+          "leftG": 878
+        },
+        {
+          "id": "eb83d482-547b-407b-a05d-a441ced23ce5",
+          "at": "2026-12-11T13:48:33.233Z",
+          "kind": "print",
+          "grams": 82,
+          "leftG": 798
+        }
+      ]
     },
     {
       "brand": "Bambu Lab",
@@ -322,12 +415,18 @@
       "sealed": false,
       "dryState": "dry",
       "location": {
-        "kind": "direct",
-        "printer": "maker-ant"
+        "kind": "storage"
       },
       "id": "1b2e4de2-c707-40f3-9efa-e30a86c85649",
       "addedAt": "2026-11-13T19:22:25.603Z",
-      "openedAt": "2026-11-15T10:04:16.089Z"
+      "openedAt": "2026-11-15T10:04:16.089Z",
+      "history": [
+        {
+          "id": "63dd2936-a444-47c0-81e9-88b1d1b8d05a",
+          "at": "2026-12-06T14:07:45.537Z",
+          "kind": "unloaded"
+        }
+      ]
     },
     {
       "brand": "Bambu Lab",
@@ -408,18 +507,54 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 8,
+      "remainingPct": 1,
       "sealed": false,
       "openedAt": "2026-09-28T21:35:25.782Z",
       "dryState": "dry",
       "location": {
-        "kind": "ams",
-        "printer": "maker-bee",
-        "slot": 4
+        "kind": "direct",
+        "printer": "maker-ant"
       },
       "id": "f8ed0b79-9a76-4f5e-85b3-067d64c2a251",
       "addedAt": "2026-09-28T21:35:25.784Z",
-      "notes": "Transparent "
+      "notes": "Transparent ",
+      "history": [
+        {
+          "id": "b92af2cc-558f-46c3-be20-dc1ebea4ef05",
+          "at": "2026-12-05T18:32:12.151Z",
+          "kind": "print",
+          "grams": 25,
+          "leftG": 55
+        },
+        {
+          "id": "df78128a-374a-493a-a87d-6b7071fc5bba",
+          "at": "2026-12-06T11:25:48.906Z",
+          "kind": "print",
+          "grams": 35,
+          "leftG": 25
+        },
+        {
+          "id": "5a71377e-cf15-451d-9074-3c8e7ff913aa",
+          "at": "2026-12-06T14:07:44.563Z",
+          "kind": "unloaded"
+        },
+        {
+          "id": "4ee01c1d-579a-4ab9-8cb0-414c0b526ed6",
+          "at": "2026-12-06T14:07:54.695Z",
+          "kind": "loaded",
+          "location": {
+            "kind": "direct",
+            "printer": "maker-ant"
+          }
+        },
+        {
+          "id": "fe24ea71-c033-4962-b597-844f253ffc45",
+          "at": "2026-12-06T14:09:20.920Z",
+          "kind": "print",
+          "grams": 25,
+          "leftG": 5
+        }
+      ]
     },
     {
       "brand": "Elegoo",
@@ -498,7 +633,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 58,
+      "remainingPct": 31,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -508,7 +643,37 @@
       },
       "id": "ebf8ade7-7c48-4d20-a904-0c461587d603",
       "addedAt": "2026-09-28T21:31:42.044Z",
-      "openedAt": "2026-11-27T09:44:15.432Z"
+      "openedAt": "2026-11-27T09:44:15.432Z",
+      "history": [
+        {
+          "id": "c1b06273-bb8b-4222-926d-d5610ba61f4e",
+          "at": "2026-12-06T09:41:22.115Z",
+          "kind": "print",
+          "grams": 110,
+          "leftG": 470
+        },
+        {
+          "id": "d3d5d152-c479-4dbc-b3c2-af45cca288a4",
+          "at": "2026-12-08T19:40:56.470Z",
+          "kind": "print",
+          "grams": 32,
+          "leftG": 438
+        },
+        {
+          "id": "0388de10-b441-41d1-9dce-a3bc8663394e",
+          "at": "2026-12-12T07:45:33.205Z",
+          "kind": "print",
+          "grams": 55,
+          "leftG": 385
+        },
+        {
+          "id": "9c45a027-af55-438f-aab1-1717bc0c8411",
+          "at": "2026-12-12T09:55:56.066Z",
+          "kind": "print",
+          "grams": 85,
+          "leftG": 305
+        }
+      ]
     },
     {
       "brand": "Elegoo",
@@ -1003,7 +1168,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 15,
+      "remainingPct": 9,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -1013,7 +1178,16 @@
       },
       "id": "a9f96437-189f-4615-941f-bd2a6cfc4bde",
       "addedAt": "2026-09-22T13:23:04.964Z",
-      "openedAt": "2026-11-21T16:20:23.794Z"
+      "openedAt": "2026-11-21T16:20:23.794Z",
+      "history": [
+        {
+          "id": "9b8f761f-82e6-43f9-9c79-e9ed2995d81e",
+          "at": "2026-12-16T15:31:32.417Z",
+          "kind": "print",
+          "grams": 60,
+          "leftG": 90
+        }
+      ]
     },
     {
       "brand": "Elegoo",
@@ -1091,6 +1265,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-12-01T13:26:26.743Z",
+  "updatedAt": "2026-12-16T15:31:32.417Z",
   "resealBags": 10
 }

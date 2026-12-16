@@ -2,10 +2,10 @@ import type { JSX } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { useApp } from '../lib/store';
 import { back, href } from '../lib/router';
-import { families, type ColourGroup } from '../lib/stock';
+import { productLines, type ColourGroup } from '../lib/stock';
 import { locationText, needsSpool, totalSlots, type Inventory, type Location, type Spool } from '../lib/types';
 import { BackButton, Icon, Note, SpoolDisc } from '../components/ui';
-import { JumpNav, Reels, SearchField, filterFamilies } from '../components/stock';
+import { Reels, groupSummary, useLineFilter } from '../components/stock';
 import { mountRefill, setLocation } from '../lib/actions';
 import { useHeaderHeight } from '../lib/viewport';
 
@@ -27,7 +27,6 @@ function byPreference(a: Spool, b: Spool): number {
 export function LoadSlot({ printerId, slot }: { printerId: string; slot: number }): JSX.Element {
   const { inv } = useApp();
   const header = useHeaderHeight<HTMLElement>();
-  const [query, setQuery] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const printer = inv.printers.find((p) => p.id === printerId);
   const hasAms = (printer?.amsUnits ?? 0) > 0;
@@ -38,10 +37,10 @@ export function LoadSlot({ printerId, slot }: { printerId: string; slot: number 
     [inv.spools, printerId, hasAms, slot],
   );
   const all = useMemo(
-    () => families(candidates).map((f) => ({ ...f, groups: f.groups.map((g) => ({ ...g, spools: [...g.spools].sort(byPreference) })) })),
+    () => productLines(candidates).map((l) => ({ ...l, groups: l.groups.map((g) => ({ ...g, spools: [...g.spools].sort(byPreference) })) })),
     [candidates],
   );
-  const visible = useMemo(() => filterFamilies(all, query), [all, query]);
+  const { visible, filter } = useLineFilter(all);
 
   if (!printer || slot < 1 || slot > totalSlots(printer)) {
     return (
@@ -81,30 +80,25 @@ export function LoadSlot({ printerId, slot }: { printerId: string; slot: number 
             </div>
           </div>
         </div>
-
-        {candidates.length > 0 && (
-          <>
-            <div style={{ marginTop: '12px' }}>
-              <SearchField value={query} onInput={setQuery} />
-            </div>
-            <JumpNav families={visible} header={header} />
-          </>
-        )}
       </header>
 
       <div class="screen__body">
+        {candidates.length > 0 && filter}
+
         {visible.length === 0 && <div class="empty">{candidates.length === 0 ? 'Nothing to load.' : 'No spools match that.'}</div>}
 
-        {visible.map((f) => (
-          <section key={f.name} id={`fam-${f.name}`}>
-            <div class="famhead">
-              <h2>{f.name}</h2>
+        {visible.map((l) => (
+          <section key={l.key}>
+            <div class="famhead famhead--line">
+              <h2>
+                {l.material} <span>{l.brand}</span>
+              </h2>
               <div class="famhead__sub">
-                {f.groups.length} {f.groups.length === 1 ? 'colour' : 'colours'}
+                {l.groups.length} {l.groups.length === 1 ? 'colour' : 'colours'}
               </div>
             </div>
             <div class="groups">
-              {f.groups.map((g) => (
+              {l.groups.map((g) => (
                 <LoadGroup
                   key={g.key}
                   group={g}
@@ -184,9 +178,7 @@ function LoadGroup({
         <SpoolDisc hex={g.hex} hexes={g.hexes} pct={needsSpool(first) ? 100 : first.remainingPct} reusable={first.form === 'refill' && first.mounted} size={30} />
         <span class="grow" style={{ minWidth: 0 }}>
           <span class="colourrow__name truncate">{g.colorName}</span>
-          <span class="colourrow__sub truncate">
-            {g.brand} · {g.material}
-          </span>
+          <span class="colourrow__sub truncate">{groupSummary(g)}</span>
         </span>
         <span class="colourrow__printer">{elsewhere && <Icon name="loaded" size={18} />}</span>
         <Reels spools={g.spools} />
