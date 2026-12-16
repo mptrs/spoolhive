@@ -1168,7 +1168,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 15,
+      "remainingPct": 9,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -1178,7 +1178,16 @@
       },
       "id": "a9f96437-189f-4615-941f-bd2a6cfc4bde",
       "addedAt": "2026-09-22T13:23:04.964Z",
-      "openedAt": "2026-11-21T16:20:23.794Z"
+      "openedAt": "2026-11-21T16:20:23.794Z",
+      "history": [
+        {
+          "id": "9b8f761f-82e6-43f9-9c79-e9ed2995d81e",
+          "at": "2026-12-16T15:31:32.417Z",
+          "kind": "print",
+          "grams": 60,
+          "leftG": 90
+        }
+      ]
     },
     {
       "brand": "Elegoo",
@@ -1256,6 +1265,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-12-12T14:17:46.243Z",
+  "updatedAt": "2026-12-16T15:31:32.417Z",
   "resealBags": 10
 }
