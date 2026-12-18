@@ -512,8 +512,7 @@
       "openedAt": "2026-09-28T21:35:25.782Z",
       "dryState": "dry",
       "location": {
-        "kind": "direct",
-        "printer": "maker-ant"
+        "kind": "storage"
       },
       "id": "f8ed0b79-9a76-4f5e-85b3-067d64c2a251",
       "addedAt": "2026-09-28T21:35:25.784Z",
@@ -553,6 +552,11 @@
           "kind": "print",
           "grams": 25,
           "leftG": 5
+        },
+        {
+          "id": "b5f7e93e-7d72-4075-8850-0a5d26e899e2",
+          "at": "2026-12-18T10:21:54.758Z",
+          "kind": "unloaded"
         }
       ]
     },
@@ -1265,6 +1269,6 @@
     }
   ],
   "emptySpools": 3,
-  "updatedAt": "2026-12-16T15:31:32.417Z",
+  "updatedAt": "2026-12-18T10:21:54.758Z",
   "resealBags": 10
 }
