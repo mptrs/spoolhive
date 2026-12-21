@@ -93,7 +93,7 @@
       "form": "refill",
       "mounted": true,
       "netWeightG": 1000,
-      "remainingPct": 81,
+      "remainingPct": 79,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -206,6 +206,13 @@
           "kind": "print",
           "grams": 40,
           "leftG": 810
+        },
+        {
+          "id": "1f740ff9-65f8-49ad-8458-ff2fa89c0bf2",
+          "at": "2026-12-21T10:47:03.085Z",
+          "kind": "print",
+          "grams": 25,
+          "leftG": 785
         }
       ]
     },
@@ -1376,6 +1383,6 @@
     }
   ],
   "emptySpools": 2,
-  "updatedAt": "2026-12-21T08:29:31.684Z",
+  "updatedAt": "2026-12-21T10:47:03.085Z",
   "resealBags": 10
 }
