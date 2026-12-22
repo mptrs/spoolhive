@@ -267,7 +267,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 80,
+      "remainingPct": 79.6,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -411,7 +411,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 16,
+      "remainingPct": 13.5,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -436,7 +436,7 @@
       "form": "refill",
       "mounted": true,
       "netWeightG": 1000,
-      "remainingPct": 93,
+      "remainingPct": 92.5,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -637,7 +637,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 31,
+      "remainingPct": 30.4,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -705,7 +705,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 22,
+      "remainingPct": 22.4,
       "sealed": false,
       "openedAt": "2026-09-28T21:26:11.962Z",
       "dryState": "dry",
@@ -1008,7 +1008,7 @@
       "form": "refill",
       "mounted": true,
       "netWeightG": 1000,
-      "remainingPct": 8,
+      "remainingPct": 7.6,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -1026,7 +1026,7 @@
       "form": "refill",
       "mounted": true,
       "netWeightG": 1000,
-      "remainingPct": 86,
+      "remainingPct": 85.5,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -1044,7 +1044,7 @@
       "form": "refill",
       "mounted": true,
       "netWeightG": 1000,
-      "remainingPct": 93,
+      "remainingPct": 92.5,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -1282,7 +1282,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 59,
+      "remainingPct": 58.7,
       "sealed": false,
       "openedAt": "2026-09-22T13:25:43.633Z",
       "dryState": "dry",
@@ -1300,7 +1300,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 9,
+      "remainingPct": 10.5,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -1397,6 +1397,6 @@
     }
   ],
   "emptySpools": 2,
-  "updatedAt": "2026-12-22T23:35:01.000Z",
+  "updatedAt": "2026-12-22T23:39:40.000Z",
   "resealBags": 10
 }
