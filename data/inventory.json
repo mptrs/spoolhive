@@ -159,42 +159,42 @@
           "at": "2026-12-01T19:33:45.096Z",
           "kind": "print",
           "grams": 4,
-          "leftG": 526
+          "leftG": 518
         },
         {
           "id": "02ae9ab1-db2a-4c9f-bed8-c42eaa2a90d0",
           "at": "2026-12-02T15:56:23.600Z",
           "kind": "print",
           "grams": 165,
-          "leftG": 365
+          "leftG": 353
         },
         {
           "id": "7e90b217-f273-461f-91d6-ca51945eb184",
           "at": "2026-12-02T16:00:45.704Z",
           "kind": "print",
           "grams": 20,
-          "leftG": 350
+          "leftG": 333
         },
         {
           "id": "51f48ac2-d733-44cd-aaba-5abb0a627cac",
           "at": "2026-12-04T14:35:30.200Z",
           "kind": "print",
           "grams": 245,
-          "leftG": 105
+          "leftG": 88
         },
         {
           "id": "0b030677-a8a5-4464-918d-9c4abd684d8b",
           "at": "2026-12-06T13:33:05.332Z",
           "kind": "print",
           "grams": 20,
-          "leftG": 90
+          "leftG": 68
         },
         {
           "id": "b165dc8a-a751-40f8-9ad3-2d12e7323d29",
           "at": "2026-12-12T14:17:46.243Z",
           "kind": "print",
           "grams": 88,
-          "leftG": 2
+          "leftG": 0
         },
         {
           "id": "d0488909-2498-4416-9030-8feccad006b1",
@@ -313,7 +313,7 @@
           "at": "2026-12-11T13:48:33.233Z",
           "kind": "print",
           "grams": 82,
-          "leftG": 798
+          "leftG": 796
         }
       ]
     },
@@ -654,28 +654,28 @@
           "at": "2026-12-06T09:41:22.115Z",
           "kind": "print",
           "grams": 110,
-          "leftG": 470
+          "leftG": 476
         },
         {
           "id": "d3d5d152-c479-4dbc-b3c2-af45cca288a4",
           "at": "2026-12-08T19:40:56.470Z",
           "kind": "print",
           "grams": 32,
-          "leftG": 438
+          "leftG": 444
         },
         {
           "id": "0388de10-b441-41d1-9dce-a3bc8663394e",
           "at": "2026-12-12T07:45:33.205Z",
           "kind": "print",
           "grams": 55,
-          "leftG": 385
+          "leftG": 389
         },
         {
           "id": "9c45a027-af55-438f-aab1-1717bc0c8411",
           "at": "2026-12-12T09:55:56.066Z",
           "kind": "print",
           "grams": 85,
-          "leftG": 305
+          "leftG": 304
         }
       ]
     },
@@ -799,98 +799,98 @@
           "at": "2026-12-18T14:00:29.518Z",
           "kind": "print",
           "grams": 15,
-          "leftG": 975
+          "leftG": 970
         },
         {
           "id": "05d934e0-289c-4ae4-9b80-c023b174d257",
           "at": "2026-12-19T08:41:52.607Z",
           "kind": "print",
           "grams": 15,
-          "leftG": 965
+          "leftG": 955
         },
         {
           "id": "e0f2b881-bbb3-4e1e-a3db-bba7ed8313d8",
           "at": "2026-12-19T08:41:55.770Z",
           "kind": "print",
           "grams": 15,
-          "leftG": 955
+          "leftG": 940
         },
         {
           "id": "43c0c339-e357-4eab-a6f9-b63d191b827d",
           "at": "2026-12-19T08:42:00.882Z",
           "kind": "print",
           "grams": 15,
-          "leftG": 945
+          "leftG": 925
         },
         {
           "id": "6c35dd7e-6271-4794-a80e-93a94a95955d",
           "at": "2026-12-19T12:16:43.868Z",
           "kind": "print",
           "grams": 15,
-          "leftG": 935
+          "leftG": 910
         },
         {
           "id": "1bbe0c65-91a8-4bb4-b52e-927078e2f09f",
           "at": "2026-12-19T13:49:19.459Z",
           "kind": "print",
           "grams": 15,
-          "leftG": 925
+          "leftG": 895
         },
         {
           "id": "d70e488a-591c-490e-bd1b-62f9eff597ab",
           "at": "2026-12-19T16:17:02.692Z",
           "kind": "print",
           "grams": 35,
-          "leftG": 895
+          "leftG": 860
         },
         {
           "id": "07701962-8b91-4942-9129-2d05467c1bc1",
           "at": "2026-12-20T09:52:27.326Z",
           "kind": "print",
           "grams": 30,
-          "leftG": 870
+          "leftG": 830
         },
         {
           "id": "837f1e35-b57a-418b-b317-b69c61e020ff",
           "at": "2026-12-20T11:27:07.580Z",
           "kind": "print",
           "grams": 10,
-          "leftG": 860
+          "leftG": 820
         },
         {
           "id": "b6c2cf82-b07e-4768-8342-a1a0a9289d40",
           "at": "2026-12-20T16:20:56.661Z",
           "kind": "print",
           "grams": 15,
-          "leftG": 845
+          "leftG": 805
         },
         {
           "id": "909c15ed-ac27-4086-8275-42bb0b182ec9",
           "at": "2026-12-21T08:29:31.683Z",
           "kind": "print",
           "grams": 40,
-          "leftG": 810
+          "leftG": 765
         },
         {
           "id": "1f740ff9-65f8-49ad-8458-ff2fa89c0bf2",
           "at": "2026-12-21T10:47:03.085Z",
           "kind": "print",
           "grams": 25,
-          "leftG": 785
+          "leftG": 740
         },
         {
           "id": "9ed45634-dc03-4019-a318-91142183a560",
           "at": "2026-12-21T14:46:49.909Z",
           "kind": "print",
           "grams": 30,
-          "leftG": 760
+          "leftG": 710
         },
         {
           "id": "8df5896d-9507-45b9-a417-2132a1e493e2",
           "at": "2026-12-22T14:52:38.245Z",
           "kind": "print",
           "grams": 30,
-          "leftG": 730
+          "leftG": 680
         }
       ]
     },
@@ -1317,7 +1317,7 @@
           "at": "2026-12-16T15:31:32.417Z",
           "kind": "print",
           "grams": 60,
-          "leftG": 90
+          "leftG": 105
         }
       ]
     },
@@ -1397,6 +1397,6 @@
     }
   ],
   "emptySpools": 2,
-  "updatedAt": "2026-12-22T23:43:58.000Z",
+  "updatedAt": "2026-12-22T23:48:03.000Z",
   "resealBags": 10
 }
