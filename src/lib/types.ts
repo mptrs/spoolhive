@@ -28,6 +28,7 @@ export interface Spool {
   /** Only meaningful for refills: whether it is currently on a reusable spool. */
   mounted: boolean;
   netWeightG: number;
+  /** Kept to a thousandth, so small prints add up. Show it through `wholePct`. */
   remainingPct: number;
   sealed: boolean;
   openedAt?: string;
@@ -130,6 +131,11 @@ export function canBag(s: Spool): boolean {
   return !s.sealed && s.location.kind === 'storage' && s.remainingPct > 0;
 }
 
+/** A level as people read it. Anything still on the spool is at least 1%, so only an empty one says 0. */
+export function wholePct(pct: number): number {
+  return pct > 0 ? Math.max(1, Math.round(pct)) : 0;
+}
+
 export function remainingGrams(s: Spool): number {
   return Math.round((s.netWeightG * s.remainingPct) / 100);
 }
@@ -154,7 +160,7 @@ export function reconcile(inv: Inventory): void {
   inv.emptySpools = Math.max(0, Math.round(inv.emptySpools));
 
   for (const spool of inv.spools) {
-    spool.remainingPct = Math.max(0, Math.min(100, Math.round(spool.remainingPct)));
+    spool.remainingPct = Math.max(0, Math.min(100, Math.round(spool.remainingPct * 1000) / 1000));
 
     if (spool.form === 'spool') spool.mounted = false;
 

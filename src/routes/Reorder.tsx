@@ -26,7 +26,7 @@ export function Reorder(): JSX.Element {
 
   const copy = async (): Promise<void> => {
     const text = groups
-      .map((f) => [f.name, ...f.items.map((g) => `- ${g.brand} ${g.material} ${g.colorName} (${Math.round(g.openPct)}% left)`)].join('\n'))
+      .map((f) => [f.name, ...f.items.map((g) => `- ${g.brand} ${g.material} ${g.colorName} (${g.openPct}% left)`)].join('\n'))
       .join('\n\n');
     try {
       await navigator.clipboard.writeText(text);
@@ -71,7 +71,7 @@ export function Reorder(): JSX.Element {
               </div>
             </div>
             {f.items.map((g) => {
-              const pct = Math.round(g.openPct);
+              const pct = g.openPct;
               const colour = g.low ? 'var(--red-text)' : 'var(--accent)';
               const target = g.spools.length === 1 ? `/spool/${g.spools[0].id}` : '/inventory';
               return (
