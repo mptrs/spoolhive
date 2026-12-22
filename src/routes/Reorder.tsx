@@ -73,9 +73,8 @@ export function Reorder(): JSX.Element {
             {f.items.map((g) => {
               const pct = g.openPct;
               const colour = g.low ? 'var(--red-text)' : 'var(--accent)';
-              const target = g.spools.length === 1 ? `/spool/${g.spools[0].id}` : '/inventory';
               return (
-                <a key={g.key} class="colourrow" href={href(target)}>
+                <a key={g.key} class="colourrow" href={href(`/spool/${g.spools[0].id}`)}>
                   <Swatch hex={g.hex} hexes={g.hexes} size={28} radius={14} />
                   <span class="grow">
                     <span class="colourrow__name truncate">{g.colorName}</span>

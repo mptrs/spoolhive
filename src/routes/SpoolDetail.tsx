@@ -1,42 +1,77 @@
 import type { JSX } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { canEdit, useApp } from '../lib/store';
-import { back, href, navigate } from '../lib/router';
+import { href, navigate } from '../lib/router';
 import { colourGroups, groupKey } from '../lib/stock';
 import { bagsInUse, canBag, freeBags, isEmpty, isLoaded, locationText, needsSpool, remainingGrams, wholePct } from '../lib/types';
-import { BackButton, Icon, Note, SpoolDisc } from '../components/ui';
+import { Icon, Note, SpoolDisc } from '../components/ui';
 import { deleteSpool, markEmpty, mountRefill, recordPrint, returnEmptySpool, setInBag, setSealed, unloadSpool } from '../lib/actions';
 import { shortDate } from '../lib/util';
 import { entryTime, lastPrint } from '../lib/history';
-import { HistorySheet } from '../components/HistorySheet';
+import { SpoolHistory } from '../components/SpoolHistory';
+import { Sheet, SheetHead } from '../components/Sheet';
 
 function levelColour(pct: number): string {
   return pct <= 15 ? 'var(--red)' : pct <= 30 ? 'var(--accent)' : 'var(--green)';
 }
 
-export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: boolean }): JSX.Element {
+/** One spool, in a window over whichever screen it was picked from. */
+export function SpoolSheet({ id, onClose }: { id: string; onClose: () => void }): JSX.Element {
+  // Going back takes a moment; a second tap in that time must not go back twice.
+  const closing = useRef<string | null>(null);
+  const close = (): void => {
+    if (closing.current === id) return;
+    closing.current = id;
+    onClose();
+  };
+  return (
+    <Sheet labelledby="spool-title" onClose={close}>
+      <SpoolDetail key={id} id={id} onClose={close} />
+    </Sheet>
+  );
+}
+
+function SpoolDetail({ id, onClose }: { id: string; onClose: () => void }): JSX.Element {
   const app = useApp();
   const { inv } = app;
   const writable = canEdit(app);
   const spool = inv.spools.find((s) => s.id === id);
   const [grams, setGrams] = useState('');
-  const [showHistory, setShowHistory] = useState(false);
+  const view = useRef<HTMLDivElement>(null);
+  const historyLink = useRef<HTMLButtonElement>(null);
+  // While history has taken the spool's place: how tall the spool was.
+  const [historyHeight, setHistoryHeight] = useState<number | null>(null);
+  const cameBack = useRef(false);
+  useEffect(() => {
+    if (historyHeight === null && cameBack.current) historyLink.current?.focus();
+    cameBack.current = historyHeight !== null;
+  }, [historyHeight]);
   // A regular spool that just ran out: only the user knows whether its spool is reusable.
   const [askReusable, setAskReusable] = useState(false);
 
   if (!spool) {
     return (
-      <div class={embedded ? 'screen screen--embedded' : 'screen'}>
-        {!embedded && (
-          <header class="topbar">
-            <BackButton to="/inventory" label="Back to inventory" />
-            <div class="topbar__title">Spool</div>
-          </header>
-        )}
-        <div class="screen__body">
-          <div class="empty">That spool is no longer in the inventory.</div>
-        </div>
-      </div>
+      <>
+        <SheetHead closeLabel="Close spool" onClose={onClose}>
+          <h2 id="spool-title" class="grow">
+            Spool
+          </h2>
+        </SheetHead>
+        <div class="empty">That spool is no longer in the inventory.</div>
+      </>
+    );
+  }
+
+  if (historyHeight !== null) {
+    return (
+      <SpoolHistory
+        inv={inv}
+        spool={spool}
+        writable={writable}
+        minHeight={historyHeight}
+        onBack={() => setHistoryHeight(null)}
+        onClose={onClose}
+      />
     );
   }
 
@@ -59,51 +94,44 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
   };
 
   return (
-    <div class={embedded ? 'screen screen--embedded' : 'screen'}>
-      {!embedded && (
-        <header class="topbar">
-          <BackButton to="/inventory" label="Back" />
-          <div class="topbar__title">Spool</div>
-        </header>
-      )}
-
-      <div class="screen__body" style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-        <div>
-          <div class="row" style={{ gap: '14px' }}>
-            <SpoolDisc hex={spool.hex} hexes={spool.hexes} pct={pct} reusable={spool.form === 'refill' && spool.mounted} size={48} />
-            <div class="grow">
-              <h1 style={{ margin: 0, fontSize: '24px', lineHeight: 1.15 }}>{spool.colorName}</h1>
-              <div style={{ fontSize: '13px', color: 'var(--dim)', marginTop: '2px' }}>
-                {spool.brand} · {spool.material}
-              </div>
-            </div>
+    <div ref={view}>
+      <SheetHead closeLabel="Close spool" onClose={onClose}>
+        <SpoolDisc hex={spool.hex} hexes={spool.hexes} pct={pct} reusable={spool.form === 'refill' && spool.mounted} size={48} />
+        <div class="grow">
+          <h2 id="spool-title" class="spooltitle">
+            {spool.colorName}
+          </h2>
+          <div style={{ fontSize: '13px', color: 'var(--dim)', marginTop: '2px' }}>
+            {spool.brand} · {spool.material}
           </div>
-
-          {/* Every spool of this colour, in the order the inventory picks the first one. */}
-          {siblings.length > 1 && (
-            <nav class="spoolchips" aria-label={`${siblings.length} spools of ${spool.colorName}`}>
-              {siblings.map((s) => (
-                <a
-                  key={s.id}
-                  class="spoolchip"
-                  data-active={s.id === spool.id}
-                  aria-current={s.id === spool.id ? 'page' : undefined}
-                  href={href(`/spool/${s.id}`)}
-                  title={locationText(inv, s.location)}
-                  onClick={(e) => {
-                    // Switching between spools of one colour is one step, not a trail to walk back through.
-                    e.preventDefault();
-                    if (s.id !== spool.id) navigate(`/spool/${s.id}`, { replace: true });
-                  }}
-                >
-                  <SpoolDisc hex={s.hex} hexes={s.hexes} pct={s.remainingPct} reusable={s.form === 'refill' && s.mounted} size={18} />
-                  {s.sealed ? 'sealed' : isEmpty(s) ? 'empty' : `${wholePct(s.remainingPct)}%`}
-                  {isLoaded(s) && <Icon name="loaded" size={13} />}
-                </a>
-              ))}
-            </nav>
-          )}
         </div>
+      </SheetHead>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+        {/* Every spool of this colour, in the order the inventory picks the first one. */}
+        {siblings.length > 1 && (
+          <nav class="spoolchips" aria-label={`${siblings.length} spools of ${spool.colorName}`}>
+            {siblings.map((s) => (
+              <a
+                key={s.id}
+                class="spoolchip"
+                data-active={s.id === spool.id}
+                aria-current={s.id === spool.id ? 'page' : undefined}
+                href={href(`/spool/${s.id}`)}
+                title={locationText(inv, s.location)}
+                onClick={(e) => {
+                  // Switching between spools of one colour is one step, not a trail to walk back through.
+                  e.preventDefault();
+                  if (s.id !== spool.id) navigate(`/spool/${s.id}`, { replace: true });
+                }}
+              >
+                <SpoolDisc hex={s.hex} hexes={s.hexes} pct={s.remainingPct} reusable={s.form === 'refill' && s.mounted} size={18} />
+                {s.sealed ? 'sealed' : isEmpty(s) ? 'empty' : `${wholePct(s.remainingPct)}%`}
+                {isLoaded(s) && <Icon name="loaded" size={13} />}
+              </a>
+            ))}
+          </nav>
+        )}
 
         <div class="stack" style={{ gap: '10px' }}>
           <div class="row" style={{ alignItems: 'baseline' }}>
@@ -157,12 +185,11 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
                 'No prints logged yet'
               )}
             </span>
-            <button type="button" class="lastlogged__link" onClick={() => setShowHistory(true)}>
+            <button ref={historyLink} type="button" class="lastlogged__link" onClick={() => setHistoryHeight(view.current?.offsetHeight ?? 0)}>
               History
             </button>
           </div>
         )}
-        {showHistory && <HistorySheet inv={inv} spool={spool} writable={writable} onClose={() => setShowHistory(false)} />}
 
         <div class="detailrows">
           {isLoaded(spool) ? (
@@ -280,7 +307,7 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
         )}
 
         {writable && (
-          <div class="row" style={{ gap: '9px', marginTop: 'auto' }}>
+          <div class="row" style={{ gap: '9px' }}>
             <button
               type="button"
               class="btn btn--ghost grow"
@@ -297,7 +324,7 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
               onClick={() => {
                 if (confirm(`Remove ${spool.colorName} from the inventory?`)) {
                   deleteSpool(spool.id);
-                  back('/inventory');
+                  onClose();
                 }
               }}
             >
