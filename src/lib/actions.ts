@@ -139,8 +139,8 @@ export function recordPrint(id: string, grams: number): void {
     const left = (spool.netWeightG * spool.remainingPct) / 100 - grams;
     spool.remainingPct = Math.max(0, (left / spool.netWeightG) * 100);
     logEvent(spool, 'print', new Date().toISOString(), { grams, leftG: Math.max(0, Math.round(left)) });
-    // Stored levels are whole percents, so below half a percent it is gone.
-    if (spool.remainingPct < 0.5) spool.remainingPct = 0;
+    // Less than half a gram is nothing you can print with.
+    if (left < 0.5) spool.remainingPct = 0;
   }, `Print used ${Math.round(grams)} g`);
 }
 

@@ -2,7 +2,7 @@ import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 import { canEdit, useApp } from '../lib/store';
 import { href } from '../lib/router';
-import { isEmpty, needsSpool, totalSlots, type Printer, type Spool } from '../lib/types';
+import { isEmpty, needsSpool, totalSlots, type Printer, type Spool, wholePct } from '../lib/types';
 import { Icon, Note, SpoolDisc, TabBar, pctColor } from '../components/ui';
 import { returnEmptySpool, unloadSpool } from '../lib/actions';
 import { relativeTime } from '../lib/util';
@@ -58,7 +58,7 @@ export function Printers(): JSX.Element {
               {low.length} {low.length === 1 ? 'colour is' : 'colours are'} running low
             </strong>
             <span style={{ color: 'var(--dim)' }}>
-              {low.map((g) => `${g.colorName} (${Math.round(g.openPct)}%)`).join(', ')}
+              {low.map((g) => `${g.colorName} (${g.openPct}%)`).join(', ')}
             </span>
           </Note>
         )}
@@ -227,7 +227,7 @@ function SlotTile({
   }
 
   return (
-    <div class="slot slot--filled" data-low={spool.remainingPct <= LOW_PCT}>
+    <div class="slot slot--filled" data-low={wholePct(spool.remainingPct) <= LOW_PCT}>
       {/* The tile is the link; eject sits over its corner as a real button,
           so one tap at the machine takes the roll out. */}
       <a class="slot__link" href={href(`/spool/${spool.id}`)}>
@@ -238,8 +238,8 @@ function SlotTile({
         </div>
         <div class="row" style={{ gap: '7px', marginTop: '9px' }}>
           <span class="mono slot__tag grow">{tag}</span>
-          <span class="mono" style={{ fontSize: '10.5px', color: pctColor(spool.remainingPct) }}>
-            {isEmpty(spool) ? 'empty' : `${spool.remainingPct}%`}
+          <span class="mono" style={{ fontSize: '10.5px', color: pctColor(wholePct(spool.remainingPct)) }}>
+            {isEmpty(spool) ? 'empty' : `${wholePct(spool.remainingPct)}%`}
           </span>
         </div>
       </a>

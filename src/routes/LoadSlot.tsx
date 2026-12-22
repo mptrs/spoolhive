@@ -3,7 +3,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { useApp } from '../lib/store';
 import { back, href } from '../lib/router';
 import { productLines, type ColourGroup } from '../lib/stock';
-import { locationText, needsSpool, totalSlots, type Inventory, type Location, type Spool } from '../lib/types';
+import { locationText, needsSpool, totalSlots, type Inventory, type Location, type Spool, wholePct } from '../lib/types';
 import { BackButton, Icon, Note, SpoolDisc } from '../components/ui';
 import { Reels, groupSummary, useLineFilter } from '../components/stock';
 import { mountRefill, setLocation } from '../lib/actions';
@@ -136,7 +136,7 @@ export function LoadSlot({ printerId, slot }: { printerId: string; slot: number 
 }
 
 function chipLabel(inv: Inventory, s: Spool): { text: string; tag?: string; go?: boolean } {
-  const level = s.sealed ? 'sealed' : `${s.remainingPct}%`;
+  const level = s.sealed ? 'sealed' : `${wholePct(s.remainingPct)}%`;
   if (s.location.kind !== 'storage') return { text: level, tag: locationText(inv, s.location) };
   if (needsSpool(s)) return inv.emptySpools > 0 ? { text: 'refill', tag: 'onto spool', go: true } : { text: 'refill', tag: 'no spool free' };
   if (s.form === 'refill') return { text: level, tag: 'refill' };

@@ -1,4 +1,4 @@
-import { isEmpty, isLoaded, type Spool } from './types';
+import { isEmpty, isLoaded, type Spool, wholePct } from './types';
 
 /** No sealed spare and this much (in % of one spool) left across the open ones: order now. */
 export const LOW_PCT = 30;
@@ -64,7 +64,7 @@ export function colourGroups(spools: Spool[]): ColourGroup[] {
     const first = members[0];
     const open = members.filter((s) => !s.sealed);
     const sealed = members.length - open.length;
-    const openPct = open.reduce((sum, s) => sum + s.remainingPct, 0);
+    const openPct = wholePct(open.reduce((sum, s) => sum + s.remainingPct, 0));
     // Used-up spools go last, so the colour opens on one you can still print with.
     const rank = (s: Spool): number => (isLoaded(s) ? 0 : s.sealed ? 2 : isEmpty(s) ? 3 : 1);
     return {

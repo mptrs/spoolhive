@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { canEdit, useApp } from '../lib/store';
 import { back, href, navigate } from '../lib/router';
 import { colourGroups, groupKey } from '../lib/stock';
-import { bagsInUse, canBag, freeBags, isEmpty, isLoaded, locationText, needsSpool, remainingGrams } from '../lib/types';
+import { bagsInUse, canBag, freeBags, isEmpty, isLoaded, locationText, needsSpool, remainingGrams, wholePct } from '../lib/types';
 import { BackButton, Icon, Note, SpoolDisc } from '../components/ui';
 import { deleteSpool, markEmpty, mountRefill, recordPrint, returnEmptySpool, setInBag, setSealed, unloadSpool } from '../lib/actions';
 import { shortDate } from '../lib/util';
@@ -40,7 +40,7 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
     );
   }
 
-  const pct = spool.remainingPct;
+  const pct = wholePct(spool.remainingPct);
   const siblings = colourGroups(inv.spools).find((g) => g.key === groupKey(spool))?.spools ?? [spool];
   const used = Number(grams);
   const canSubtract = used > 0 && Number.isFinite(used);
@@ -97,7 +97,7 @@ export function SpoolDetail({ id, embedded = false }: { id: string; embedded?: b
                   }}
                 >
                   <SpoolDisc hex={s.hex} hexes={s.hexes} pct={s.remainingPct} reusable={s.form === 'refill' && s.mounted} size={18} />
-                  {s.sealed ? 'sealed' : isEmpty(s) ? 'empty' : `${s.remainingPct}%`}
+                  {s.sealed ? 'sealed' : isEmpty(s) ? 'empty' : `${wholePct(s.remainingPct)}%`}
                   {isLoaded(s) && <Icon name="loaded" size={13} />}
                 </a>
               ))}
