@@ -757,7 +757,7 @@
       "form": "refill",
       "mounted": true,
       "netWeightG": 1000,
-      "remainingPct": 73,
+      "remainingPct": 68,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -1397,6 +1397,6 @@
     }
   ],
   "emptySpools": 2,
-  "updatedAt": "2026-12-22T23:39:40.000Z",
+  "updatedAt": "2026-12-22T23:43:58.000Z",
   "resealBags": 10
 }
