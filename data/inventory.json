@@ -91,16 +91,41 @@
       "colorName": "White",
       "hex": "#FFFFFF",
       "form": "refill",
-      "mounted": false,
+      "mounted": true,
       "netWeightG": 1000,
       "remainingPct": 100,
-      "sealed": true,
+      "sealed": false,
       "dryState": "dry",
       "location": {
-        "kind": "storage"
+        "kind": "ams",
+        "printer": "maker-bee",
+        "slot": 3
       },
       "id": "929a5805-b2f8-481f-a5d8-32d8be7ec971",
-      "addedAt": "2026-11-29T11:39:37.653Z"
+      "addedAt": "2026-11-29T11:39:37.653Z",
+      "openedAt": "2026-12-23T09:46:52.845Z",
+      "history": [
+        {
+          "id": "b57d3181-6880-4fc5-8ad7-c0546e5e51f7",
+          "at": "2026-12-23T09:46:52.846Z",
+          "kind": "opened"
+        },
+        {
+          "id": "f7edf99d-a65d-47b5-be41-b6393919aa1b",
+          "at": "2026-12-23T09:46:52.846Z",
+          "kind": "mounted"
+        },
+        {
+          "id": "51828118-caf2-48f1-b8ef-d5e5950af107",
+          "at": "2026-12-23T09:46:52.846Z",
+          "kind": "loaded",
+          "location": {
+            "kind": "ams",
+            "printer": "maker-bee",
+            "slot": 3
+          }
+        }
+      ]
     },
     {
       "brand": "Bambu Lab",
@@ -1396,7 +1421,7 @@
       "notes": "PLA+"
     }
   ],
-  "emptySpools": 2,
-  "updatedAt": "2026-12-22T23:48:03.000Z",
+  "emptySpools": 1,
+  "updatedAt": "2026-12-23T09:46:52.846Z",
   "resealBags": 10
 }
