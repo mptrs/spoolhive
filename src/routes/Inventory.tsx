@@ -1,17 +1,15 @@
 import type { JSX } from 'preact';
 import { useMemo } from 'preact/hooks';
 import { canEdit, useApp } from '../lib/store';
-import { href, navigate } from '../lib/router';
+import { href } from '../lib/router';
 import { colourGroups, productLines, type ColourGroup, type ProductLine } from '../lib/stock';
 import { Reels, groupSummary, useLineFilter } from '../components/stock';
 import { isEmpty, needsSpool } from '../lib/types';
 import { Icon, SpoolDisc, TabBar } from '../components/ui';
-import { SpoolDetail } from './SpoolDetail';
-import { useHeaderHeight, useWide } from '../lib/viewport';
+import { useHeaderHeight } from '../lib/viewport';
 
-export function Inventory({ selected }: { selected: string | null }): JSX.Element {
+export function Inventory(): JSX.Element {
   const app = useApp();
-  const wide = useWide();
   const header = useHeaderHeight<HTMLElement>();
   const { inv } = app;
   const writable = canEdit(app);
@@ -24,7 +22,7 @@ export function Inventory({ selected }: { selected: string | null }): JSX.Elemen
   const empty = inv.spools.filter(isEmpty).length;
   const grams = inv.spools.reduce((sum, s) => sum + (s.netWeightG * s.remainingPct) / 100, 0);
 
-  const list = (
+  return (
     <div class="screen screen--tabbed screen--wide">
       <header ref={header} class="topbar" style={{ display: 'block', borderBottom: '1px solid var(--line-soft)' }}>
         <h1 style={{ margin: 0 }}>Inventory</h1>
@@ -77,7 +75,7 @@ export function Inventory({ selected }: { selected: string | null }): JSX.Elemen
             </div>
             <div class="groups">
               {l.groups.map((g) => (
-                <GroupRow key={g.key} group={g} selected={selected} />
+                <GroupRow key={g.key} group={g} />
               ))}
             </div>
           </section>
@@ -130,30 +128,6 @@ export function Inventory({ selected }: { selected: string | null }): JSX.Elemen
       <TabBar active="inventory" />
     </div>
   );
-
-  if (!wide) return list;
-  return (
-    <div class="split">
-      {list}
-      <aside class="detailpane" aria-label="Spool">
-        {selected ? (
-          <SpoolDetail key={selected} id={selected} embedded />
-        ) : (
-          <div class="empty">Pick a spool to see its level, where it is and what has been used.</div>
-        )}
-      </aside>
-    </div>
-  );
-}
-
-/**
- * With a spool already open beside the list, picking another one swaps it in
- * place, so Back returns to where you came from instead of through every spool.
- */
-function swapSpool(e: MouseEvent, selected: string | null, id: string): void {
-  if (selected === null) return;
-  e.preventDefault();
-  if (id !== selected) navigate(`/spool/${id}`, { replace: true });
 }
 
 function lineSummary(l: ProductLine): string {
@@ -166,18 +140,16 @@ function lineSummary(l: ProductLine): string {
 
 /**
  * One card per colour. Picking it opens its first spool - the loaded one, else
- * the fullest open one - and the spool page switches between the others, so the
+ * the fullest open one - and the spool window switches between the others, so the
  * list never has to fold open.
  */
-function GroupRow({ group: g, selected }: { group: ColourGroup; selected: string | null }): JSX.Element {
+function GroupRow({ group: g }: { group: ColourGroup }): JSX.Element {
   const first = g.spools[0];
   const count = g.spools.length > 1 ? `${g.spools.length} spools, ` : '';
   return (
     <a
       class="colourrow"
-      data-active={g.spools.some((s) => s.id === selected)}
       href={href(`/spool/${first.id}`)}
-      onClick={(e) => swapSpool(e, selected, first.id)}
       aria-label={`${g.colorName}, ${g.brand} ${g.material}: ${count}${groupSummary(g)}${g.loaded ? ', in a printer' : ''}`}
     >
       <SpoolDisc hex={g.hex} hexes={g.hexes} pct={first.remainingPct} reusable={first.form === 'refill' && first.mounted} size={30} />

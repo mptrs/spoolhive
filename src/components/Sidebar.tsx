@@ -8,7 +8,7 @@ type Section = 'printers' | 'inventory' | 'add' | 'manage' | 'sync' | null;
 
 function sectionOf(path: string): Section {
   if (path === '/') return 'printers';
-  if (path === '/inventory' || path === '/reorder' || path.startsWith('/spool/') || path.startsWith('/recolor/')) return 'inventory';
+  if (path === '/inventory' || path === '/reorder' || path.startsWith('/recolor/')) return 'inventory';
   if (path === '/add') return 'add';
   if (path === '/printers' || path.startsWith('/printer/') || path.startsWith('/load/')) return 'manage';
   if (path === '/connect') return 'sync';
