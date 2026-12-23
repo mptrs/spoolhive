@@ -93,7 +93,7 @@
       "form": "refill",
       "mounted": true,
       "netWeightG": 1000,
-      "remainingPct": 100,
+      "remainingPct": 87.5,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -124,6 +124,13 @@
             "printer": "maker-bee",
             "slot": 3
           }
+        },
+        {
+          "id": "c4ea30e4-abb1-4453-94bc-4e0528f23c88",
+          "at": "2026-12-23T10:00:54.577Z",
+          "kind": "print",
+          "grams": 125,
+          "leftG": 875
         }
       ]
     },
@@ -1425,6 +1432,6 @@
     }
   ],
   "emptySpools": 1,
-  "updatedAt": "2026-12-23T09:47:02.076Z",
+  "updatedAt": "2026-12-23T10:00:54.577Z",
   "resealBags": 10
 }
