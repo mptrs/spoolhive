@@ -51,6 +51,13 @@
  {
   "brand": "Bambu Lab",
   "material": "PETG Basic",
+  "color": "Bright Green",
+  "hex": "#97D700",
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Basic",
   "color": "Dark Beige",
   "hex": "#DBC8B6",
   "source": "bambu-official"
@@ -82,6 +89,13 @@
   "color": "Green",
   "hex": "#009639",
   "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Basic",
+  "color": "Hot Pink",
+  "hex": "#F277C6",
+  "source": "spoolmandb"
  },
  {
   "brand": "Bambu Lab",
@@ -152,6 +166,13 @@
   "color": "Reflex Blue",
   "hex": "#001489",
   "source": "bambu-official"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PETG Basic",
+  "color": "Sunflower Yellow",
+  "hex": "#FFB81C",
+  "source": "spoolmandb"
  },
  {
   "brand": "Bambu Lab",
@@ -524,28 +545,6 @@
  {
   "brand": "Bambu Lab",
   "material": "PLA Basic Gradient",
-  "color": "Aurora Purple",
-  "hex": "#7F3696",
-  "hexes": [
-   "#7F3696",
-   "#006EC9"
-  ],
-  "source": "spoolmandb"
- },
- {
-  "brand": "Bambu Lab",
-  "material": "PLA Basic Gradient",
-  "color": "Blue Hawaii",
-  "hex": "#60A4E8",
-  "hexes": [
-   "#60A4E8",
-   "#4CE4A0"
-  ],
-  "source": "spoolmandb"
- },
- {
-  "brand": "Bambu Lab",
-  "material": "PLA Basic Gradient",
   "color": "Blueberry Bubblegum",
   "hex": "#6FCAEF",
   "hexes": [
@@ -568,19 +567,6 @@
  {
   "brand": "Bambu Lab",
   "material": "PLA Basic Gradient",
-  "color": "Dawn Radiance",
-  "hex": "#EC984C",
-  "hexes": [
-   "#EC984C",
-   "#6CD4BC",
-   "#A66EB9",
-   "#D87694"
-  ],
-  "source": "spoolmandb"
- },
- {
-  "brand": "Bambu Lab",
-  "material": "PLA Basic Gradient",
   "color": "Dusk Glare",
   "hex": "#ED9558",
   "hexes": [
@@ -592,44 +578,11 @@
  {
   "brand": "Bambu Lab",
   "material": "PLA Basic Gradient",
-  "color": "Gilded Rose",
-  "hex": "#FF9425",
-  "hexes": [
-   "#FF9425",
-   "#FCA2BF"
-  ],
-  "source": "spoolmandb"
- },
- {
-  "brand": "Bambu Lab",
-  "material": "PLA Basic Gradient",
-  "color": "Midnight Blaze",
-  "hex": "#0047BB",
-  "hexes": [
-   "#0047BB",
-   "#7D1B49"
-  ],
-  "source": "spoolmandb"
- },
- {
-  "brand": "Bambu Lab",
-  "material": "PLA Basic Gradient",
   "color": "Mint Lime",
   "hex": "#B6FF43",
   "hexes": [
    "#B6FF43",
    "#4EC939"
-  ],
-  "source": "spoolmandb"
- },
- {
-  "brand": "Bambu Lab",
-  "material": "PLA Basic Gradient",
-  "color": "Neon City",
-  "hex": "#0047BB",
-  "hexes": [
-   "#0047BB",
-   "#BB22A3"
   ],
   "source": "spoolmandb"
  },
@@ -663,28 +616,6 @@
   "hexes": [
    "#E94B3C",
    "#FFFFFF"
-  ],
-  "source": "spoolmandb"
- },
- {
-  "brand": "Bambu Lab",
-  "material": "PLA Basic Gradient",
-  "color": "South Beach",
-  "hex": "#F772A4",
-  "hexes": [
-   "#F772A4",
-   "#00918B"
-  ],
-  "source": "spoolmandb"
- },
- {
-  "brand": "Bambu Lab",
-  "material": "PLA Basic Gradient",
-  "color": "Velvet Eclipse",
-  "hex": "#000000",
-  "hexes": [
-   "#000000",
-   "#A34342"
   ],
   "source": "spoolmandb"
  },
@@ -1040,6 +971,41 @@
  },
  {
   "brand": "Bambu Lab",
+  "material": "PLA Palette",
+  "color": "Cyan",
+  "hex": "#0090DA",
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Palette",
+  "color": "Key",
+  "hex": "#000000",
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Palette",
+  "color": "Magenta",
+  "hex": "#E24585",
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Palette",
+  "color": "White",
+  "hex": "#FFFFFF",
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Palette",
+  "color": "Yellow",
+  "hex": "#FCE300",
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
   "material": "PLA Pure",
   "color": "Absolute Black",
   "hex": "#000000",
@@ -1071,6 +1037,118 @@
   "material": "PLA Pure",
   "color": "White",
   "hex": "#FFFFFF",
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "Aurora Purple",
+  "hex": "#7F3696",
+  "hexes": [
+   "#7F3696",
+   "#006EC9"
+  ],
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "Blue Hawaii",
+  "hex": "#60A4E8",
+  "hexes": [
+   "#60A4E8",
+   "#4CE4A0"
+  ],
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "Dawn Radiance",
+  "hex": "#EC984C",
+  "hexes": [
+   "#EC984C",
+   "#6CD4BC",
+   "#A66EB9",
+   "#D87694"
+  ],
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "Gilded Rose",
+  "hex": "#FF9425",
+  "hexes": [
+   "#FF9425",
+   "#FCA2BF"
+  ],
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "Midnight Blaze",
+  "hex": "#0047BB",
+  "hexes": [
+   "#0047BB",
+   "#7D1B49"
+  ],
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "Mystic Magenta",
+  "hex": "#720062",
+  "hexes": [
+   "#720062",
+   "#3A913F"
+  ],
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "Neon City",
+  "hex": "#0047BB",
+  "hexes": [
+   "#0047BB",
+   "#BB22A3"
+  ],
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "Phantom Blue",
+  "hex": "#00629B",
+  "hexes": [
+   "#00629B",
+   "#000000"
+  ],
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "South Beach",
+  "hex": "#F772A4",
+  "hexes": [
+   "#F772A4",
+   "#00918B"
+  ],
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Bambu Lab",
+  "material": "PLA Silk Multi-Color",
+  "color": "Velvet Eclipse",
+  "hex": "#000000",
+  "hexes": [
+   "#000000",
+   "#A34342"
+  ],
   "source": "spoolmandb"
  },
  {
@@ -1475,13 +1553,6 @@
  {
   "brand": "Elegoo",
   "material": "ASA",
-  "color": "Green",
-  "hex": "#08E327",
-  "source": "elegoo.com"
- },
- {
-  "brand": "Elegoo",
-  "material": "ASA",
   "color": "Grey",
   "hex": "#8F949B",
   "source": "elegoo.com"
@@ -1496,8 +1567,92 @@
  {
   "brand": "Elegoo",
   "material": "ASA",
+  "color": "Teal Green",
+  "hex": "#74CDC7",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "ASA",
   "color": "White",
   "hex": "#FFFFFF",
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Black",
+  "hex": "#707372",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Blue",
+  "hex": "#006298",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Light Brown",
+  "hex": "#DDA46F",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Light Grey",
+  "hex": "#B2B4B2",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Light Pink",
+  "hex": "#CCA1A6",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Light Purple",
+  "hex": "#C6A1CF",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Olive Green",
+  "hex": "#708573",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Olive Yellow",
+  "hex": "#BBB323",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Orange",
+  "hex": "#FF7F41",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Purple Pink",
+  "hex": "#B580D1",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PETG Glitter",
+  "color": "Teal Green",
+  "hex": "#00685E",
   "source": "elegoo.com"
  },
  {
@@ -1790,6 +1945,13 @@
  {
   "brand": "Elegoo",
   "material": "PLA Galaxy",
+  "color": "Peacock Blue",
+  "hex": "#224F6B",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PLA Galaxy",
   "color": "Purple",
   "hex": "#2B2064",
   "source": "elegoo.com"
@@ -1828,6 +1990,20 @@
   "color": "Yellow",
   "hex": "#F6F05C",
   "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PLA Marble",
+  "color": "Brick Red",
+  "hex": "#6E1C20",
+  "source": "spoolmandb"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PLA Marble",
+  "color": "Cement Grey",
+  "hex": "#696969",
+  "source": "spoolmandb"
  },
  {
   "brand": "Elegoo",
@@ -2132,6 +2308,13 @@
   "material": "PLA Translucent",
   "color": "Light Blue",
   "hex": "#339BF7",
+  "source": "elegoo.com"
+ },
+ {
+  "brand": "Elegoo",
+  "material": "PLA Translucent",
+  "color": "Light Grey",
+  "hex": "#C0C9CE",
   "source": "elegoo.com"
  },
  {

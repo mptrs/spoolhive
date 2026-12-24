@@ -68,9 +68,9 @@ the merged pull requests. The running version is at the bottom of the Sync scree
 
 ## The colour catalogue
 
-`src/catalog.generated.json` holds 357 colours with real hex values, so a swatch
-in the app matches what you saw when you bought the filament — 199 Bambu Lab
-across 19 ranges and 158 Elegoo across 17. Only PLA, PETG, TPU and ASA ranges are
+`src/catalog.generated.json` holds 382 colours with real hex values, so a swatch
+in the app matches what you saw when you bought the filament — 209 Bambu Lab
+across 21 ranges and 173 Elegoo across 18. Only PLA, PETG, TPU and ASA ranges are
 kept; `scripts/build-catalog.mjs` cuts the rest, folds duplicate ranges and
 spellings together, and adds the hand-kept colours in `data/catalog-extra.json`
 (Elegoo's own table has no "Transparent", for one).
@@ -107,7 +107,7 @@ Bambu needed no sampling: they publish a flat hex table per product line, so
 going to the source was enough.
 
 Both community sources file everything under a bare family (`PLA`) and put the
-range in the colour name (`Matte Ivory White`, `RAPID PETG Blue`). The build
+range in the colour name (`Matte Ivory White`, `RAPID Blue`). The build
 splits those apart, then drops a range word the material already carries, so
 `PLA Silk / Silk Gold` becomes `PLA Silk / Gold`.
 

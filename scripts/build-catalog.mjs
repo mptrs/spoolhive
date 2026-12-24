@@ -56,6 +56,7 @@ const RANGES = {
     [/^Lite /i, 'PLA Lite', true],
     [/^Tough\+? /i, 'Tough PLA', true],
     [/^Pure /i, 'PLA Pure', true],
+    [/^Palette /i, 'PLA Palette', true],
     [/^Aero /i, 'PLA Aero', true],
     [/^Support/i, 'Support', false],
     [/ Sparkle$/i, 'PLA Sparkle', false],
@@ -65,9 +66,11 @@ const RANGES = {
     [/Metal/i, 'PLA Metal', false],
   ],
   Elegoo: [
-    [/^RAPID PETG /i, 'Rapid PETG', true],
-    [/^PETG PRO /i, 'PETG Pro', true],
-    [/^RAPID PLA\+ /i, 'Rapid PLA+', true],
+    // SpoolmanDB dropped the family from these names: "RAPID PETG Black" is now "RAPID Black".
+    [/^RAPID (PETG )?/i, 'Rapid PETG', true, 'PETG'],
+    [/^(PETG )?PRO /i, 'PETG Pro', true, 'PETG'],
+    [/^RAPID (PLA\+ )?/i, 'Rapid PLA+', true, 'PLA+'],
+    [/^Marble /i, 'PLA Marble', true, 'PLA'],
     [/^Silk /i, 'PLA Silk', true],
     [/^Matte /i, 'PLA Matte', true],
   ],
@@ -83,7 +86,7 @@ const ELEGOO_RANGES = {
 };
 
 // A colour named "Silk Gold" inside the "PLA Silk" range says Silk twice.
-const REDUNDANT = /^(Silk|Matte|Translucent|Glow|Sparkle|Marble|Metallic|Wood|Galaxy|Pure|Lite|Aero)\s+/i;
+const REDUNDANT = /^(Silk|Matte|Translucent|Glow|Glitter|Sparkle|Marble|Metallic|Wood|Galaxy|Pure|Lite|Aero)\s+/i;
 
 // Family names the sources use that the manufacturer spells differently.
 const FAMILY = {
@@ -200,9 +203,11 @@ async function pullElegooStore() {
   // Effect ranges - Galaxy, Sparkle, Marble, the multi-colour silks - are
   // served as a swatch image rather than a flat colour, so read the colours
   // out of the image itself.
+  // format=png matters: without it the CDN serves JPEG even for a .png URL.
   const sampled = new Map();
+  const unread = [];
   const readSwatch = async (url) => {
-    const full = `${url.startsWith('//') ? 'https:' : ''}${url}${url.includes('?') ? '&' : '?'}width=96`;
+    const full = `${url.startsWith('//') ? 'https:' : ''}${url}${url.includes('?') ? '&' : '?'}width=96&format=png`;
     if (sampled.has(full)) return sampled.get(full);
     let result = null;
     try {
@@ -240,7 +245,10 @@ async function pullElegooStore() {
       }
 
       const read = await readSwatch(swatch);
-      if (!read) continue;
+      if (!read) {
+        unread.push(`${material} / ${name}`);
+        continue;
+      }
       out.push({
         brand: 'Elegoo',
         material,
@@ -251,6 +259,7 @@ async function pullElegooStore() {
       });
     }
   }
+  if (unread.length) console.warn(`elegoo.com: could not read ${unread.length} swatch images: ${unread.join(', ')}`);
   return out;
 }
 
@@ -319,11 +328,11 @@ if (process.argv.includes('--refresh')) {
  * This runs after normalise(), on the final range names.
  */
 const KEEP = /^(Rapid )?(PLA|PETG|TPU|ASA)\b|^Tough PLA$/i;
-const DROP = /CF|GF|HF|Support|Aero|emoji|72D|85A|90A/i;
+const DROP = /CF|GF|HF|Support|Aero|emoji|72D|75A|85A|90A/i;
 
 // Ranges that are the same product under two names: fold the second into the first.
 const FOLD = {
-  Elegoo: { 'Rapid TPU 95A': 'TPU', 'TPU 95A': 'TPU' },
+  Elegoo: { 'Rapid TPU 95A': 'TPU', 'TPU 95A': 'TPU', 'TPU-95A': 'TPU' },
   'Bambu Lab': { 'TPU-95A': 'TPU' },
 };
 // Elegoo's plain "PLA" is the same colour set as PLA+, and its emoji edition a
@@ -347,6 +356,8 @@ function tidy(entry) {
   // Bambu's basic-range gradients are listed under PLA Basic by the community
   // database; they are a range of their own.
   if (brand === 'Bambu Lab' && entry.material === 'PLA Basic' && entry.hexes) entry.material = 'PLA Basic Gradient';
+  // Silk+ is solid colours only; the dual and gradient silks are sold as PLA Silk Multi-Color.
+  if (brand === 'Bambu Lab' && entry.material === 'PLA Silk+' && entry.hexes) entry.material = 'PLA Silk Multi-Color';
   // Clear is a translucent PETG, not one of the solid colours.
   if (brand === 'Bambu Lab' && entry.material === 'PETG Basic' && /^Clear$/i.test(entry.color)) entry.material = 'PETG Translucent';
 
