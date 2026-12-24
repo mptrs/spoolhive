@@ -66,8 +66,25 @@ export function href(to: string): string {
  * between the two. Never push a "back" link: that is what made Back loop.
  */
 export function back(fallback = '/'): void {
-  if (depth > 0) history.back();
-  else navigate(fallback, { replace: true });
+  // Going back takes a moment; a second tap in that time must not go back twice.
+  if (Date.now() - leaving < 500) return;
+  if (depth > 0) {
+    leaving = Date.now();
+    history.back();
+  } else navigate(fallback, { replace: true });
+}
+let leaving = 0;
+addEventListener('popstate', () => {
+  leaving = 0;
+});
+
+/** A mangled link such as `/spool/%` should find nothing, not take the whole app down. */
+function decode(part: string): string {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return part;
+  }
 }
 
 /** `/spool/:id` against `/spool/abc` yields `{ id: 'abc' }`, or null if it does not match. */
@@ -77,7 +94,7 @@ export function match(pattern: string, path: string): Record<string, string> | n
   if (p.length !== a.length) return null;
   const params: Record<string, string> = {};
   for (let i = 0; i < p.length; i++) {
-    if (p[i].startsWith(':')) params[p[i].slice(1)] = decodeURIComponent(a[i]);
+    if (p[i].startsWith(':')) params[p[i].slice(1)] = decode(a[i]);
     else if (p[i] !== a[i]) return null;
   }
   return params;

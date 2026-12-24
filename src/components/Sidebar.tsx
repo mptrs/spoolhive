@@ -1,6 +1,6 @@
 import type { JSX } from 'preact';
 import { href } from '../lib/router';
-import { canEdit, useApp } from '../lib/store';
+import { canEdit, syncStatus, useApp } from '../lib/store';
 import { relativeTime } from '../lib/util';
 import { Icon, type IconName } from './ui';
 
@@ -23,11 +23,10 @@ function sectionOf(path: string): Section {
 export function Sidebar({ path }: { path: string }): JSX.Element {
   const app = useApp();
   const writable = canEdit(app);
-  const { online, syncing, pending, lastSync } = app;
+  const { lastSync } = app;
   const active = sectionOf(path);
 
-  const syncLabel = !online ? 'Offline' : syncing ? 'Saving' : pending > 0 ? `${pending} to push` : 'Synced';
-  const syncTone = !online ? 'var(--faint)' : pending > 0 || syncing ? 'var(--accent)' : 'var(--green)';
+  const { label: syncLabel, tone: syncTone } = syncStatus(app);
 
   const item = (id: Section, to: string, label: string, icon: IconName): JSX.Element => (
     <a class="sidebar__item" href={href(to)} data-active={active === id} aria-label={label} title={label}>

@@ -28,7 +28,8 @@ with a third machine or the mini growing an AMS lite.
   and edits queue until you are back.
 - **Two devices can edit at once.** If another device saved first, the app merges
   instead of overwriting: edits to different spools or fields both land, and two
-  prints off the same spool both count. When both changed the same field otherwise,
+  prints off the same spool both count. A save whose answer got lost on bad signal
+  is recognised as our own and not counted twice. When both changed the same field otherwise,
   this device's edit wins. Only if a merge is impossible does Sync ask you to pull.
 
 ## Setup
@@ -148,6 +149,8 @@ storage.
 
 ## Development
 
+Needs Node 22.12 or newer; the workflows build with Node 26.
+
 ```bash
 npm install
 npm run dev
@@ -159,4 +162,5 @@ screen — or just work offline against the local cache.
 ```bash
 npm run build       # type-check and bundle
 npm run typecheck
+npm test            # syncing, merging and reading the inventory file
 ```

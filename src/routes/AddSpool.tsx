@@ -2,7 +2,7 @@ import type { JSX } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { useApp } from '../lib/store';
 import { navigate, query } from '../lib/router';
-import type { Location } from '../lib/types';
+import { totalSlots, type Location } from '../lib/types';
 import { BackButton, Icon, Note, Swatch } from '../components/ui';
 import { ColorPicker, type Picked } from '../components/ColorPicker';
 import { addSpools, decodeLocation, encodeLocation, locationOptions } from '../lib/actions';
@@ -25,7 +25,9 @@ export function AddSpool(): JSX.Element {
     if (!printer) return { kind: 'storage' };
     const target = inv.printers.find((p) => p.id === printer);
     if (!target) return { kind: 'storage' };
-    return target.amsUnits > 0 ? { kind: 'ams', printer, slot: Number(slot ?? 1) } : { kind: 'direct', printer };
+    if (target.amsUnits === 0) return { kind: 'direct', printer };
+    const n = Number(slot ?? 1);
+    return Number.isInteger(n) && n >= 1 && n <= totalSlots(target) ? { kind: 'ams', printer, slot: n } : { kind: 'storage' };
     // The query string is read once, when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
