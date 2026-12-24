@@ -12,6 +12,11 @@ const TOKEN_KEY = 'fm.token';
 
 export const DATA_PATH = 'data/inventory.json';
 
+declare const __APP_VERSION__: string;
+
+/** The release this build belongs to, such as "1.4.0", or "dev" outside a deploy. */
+export const APP_VERSION = __APP_VERSION__;
+
 /**
  * A GitHub Pages project site is served from https://<owner>.github.io/<repo>/,
  * so the app can work out which repo it lives in without being told. Anything

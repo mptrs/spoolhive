@@ -49,6 +49,22 @@ Saving the inventory commits `data/inventory.json`, which the deploy workflow
 deliberately ignores — the app reads that file at runtime, so edits show up
 immediately instead of waiting for a rebuild.
 
+## Versions and releases
+
+Every merge to `main` that changes the app becomes a [release](../../releases) by
+itself once it is deployed; there is no version to bump by hand. The number follows
+from the name of the merged branch:
+
+| Branch | Bump | Example |
+| --- | --- | --- |
+| `major/…` | major | 1.4.2 → 2.0.0 |
+| `feature/…` | minor | 1.4.2 → 1.5.0 |
+| anything else, such as `fix/…` | patch | 1.4.2 → 1.4.3 |
+
+Saving the inventory, or changing only docs or workflows, makes no release. The git
+tags are the source of truth (`scripts/next-version.sh`), and the release notes list
+the merged pull requests. The running version is at the bottom of the Sync screen.
+
 ## The colour catalogue
 
 `src/catalog.generated.json` holds 357 colours with real hex values, so a swatch

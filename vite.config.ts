@@ -6,6 +6,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 // workflow passes BASE_PATH. Locally it is just /.
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
+  // The deploy workflow passes the release version; any other build is "dev".
+  define: { __APP_VERSION__: JSON.stringify(process.env.APP_VERSION || 'dev') },
   plugins: [
     preact(),
     VitePWA({
