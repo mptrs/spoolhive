@@ -1,7 +1,7 @@
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 import { canEdit, pull, push, setRepo, setToken, useApp } from '../lib/store';
-import { DATA_PATH, saveRepoOverride } from '../lib/config';
+import { APP_VERSION, DATA_PATH, saveRepoOverride } from '../lib/config';
 import { checkToken } from '../lib/github';
 import { BackButton, Icon, Note } from '../components/ui';
 import { relativeTime } from '../lib/util';
@@ -200,6 +200,17 @@ export function Connect(): JSX.Element {
           <Note icon="offline">
             Out of signal in the workshop? The last synced copy still opens, and edits queue until you are back.
           </Note>
+        </div>
+
+        <div class="muted" style={{ marginTop: '18px', textAlign: 'center' }}>
+          Spoolhive{' '}
+          {APP_VERSION !== 'dev' && app.repo ? (
+            <a href={`https://github.com/${app.repo.owner}/${app.repo.repo}/releases/tag/v${APP_VERSION}`} target="_blank" rel="noreferrer">
+              v{APP_VERSION}
+            </a>
+          ) : (
+            APP_VERSION
+          )}
         </div>
       </div>
     </div>
