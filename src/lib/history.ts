@@ -55,6 +55,11 @@ export function mergeHistory(local: HistoryEntry[] = [], remote: HistoryEntry[] 
   return [...byId.values()].sort((a, b) => a.at.localeCompare(b.at)).slice(-MAX_ENTRIES);
 }
 
+/** What a print really took off the spool. */
+export function usedGrams(e: HistoryEntry): number {
+  return e.tookG ?? e.grams ?? 0;
+}
+
 export function lastPrint(spool: Spool): HistoryEntry | undefined {
   const h = spool.history ?? [];
   for (let i = h.length - 1; i >= 0; i--) if (h[i].kind === 'print' && !h[i].undone) return h[i];

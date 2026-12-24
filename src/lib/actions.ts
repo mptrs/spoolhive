@@ -1,5 +1,5 @@
 import { getState, mutate } from './store';
-import { logEvent } from './history';
+import { logEvent, usedGrams } from './history';
 import { canBag, freeBags, isEmpty, totalSlots, type HistoryEntry, type Inventory, type Location, type Printer, type Spool } from './types';
 import { newId } from './util';
 
@@ -136,11 +136,17 @@ export function recordPrint(id: string, grams: number): void {
       spool.sealed = false;
       spool.openedAt = spool.openedAt ?? new Date().toISOString();
     }
-    const left = (spool.netWeightG * spool.remainingPct) / 100 - grams;
-    spool.remainingPct = Math.max(0, (left / spool.netWeightG) * 100);
-    logEvent(spool, 'print', new Date().toISOString(), { grams, leftG: Math.max(0, Math.round(left)) });
+    const had = (spool.netWeightG * spool.remainingPct) / 100;
+    const left = had - grams;
     // Less than half a gram is nothing you can print with.
-    if (left < 0.5) spool.remainingPct = 0;
+    const ranOut = left < 0.5;
+    spool.remainingPct = ranOut ? 0 : (left / spool.netWeightG) * 100;
+    logEvent(spool, 'print', new Date().toISOString(), {
+      grams,
+      leftG: Math.max(0, Math.round(left)),
+      // The spool can hold less than the print says it used; undoing must not add the difference.
+      ...(ranOut ? { tookG: Math.round(had * 100) / 100 } : {}),
+    });
   }, `Print used ${Math.round(grams)} g`);
 }
 
@@ -166,7 +172,7 @@ export function undoPrint(spoolId: string, entryId: string): void {
       spool.mounted = true;
       inv.emptySpools -= 1;
     }
-    spool.remainingPct = Math.min(100, spool.remainingPct + (grams / spool.netWeightG) * 100);
+    spool.remainingPct = Math.min(100, spool.remainingPct + (usedGrams(e) / spool.netWeightG) * 100);
     e.undone = true;
   }, `Undo print of ${Math.round(grams)} g`);
 }

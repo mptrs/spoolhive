@@ -63,6 +63,8 @@ export interface HistoryEntry {
   grams?: number;
   /** `print`: the grams left right after it. */
   leftG?: number;
+  /** `print`: what really came off, when the spool held less than `grams`. Undo gives back this much. */
+  tookG?: number;
   /** `loaded`: where it went. */
   location?: Location;
   /** `print`: taken back, and the grams added back on. */
@@ -87,6 +89,85 @@ export interface CatalogEntry {
   hex: string;
   hexes?: string[];
   source: string;
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const text = (v: unknown, fallback: string): string => (typeof v === 'string' ? v : fallback);
+const amount = (v: unknown, fallback: number): number => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
+
+function parseLocation(v: unknown): Location {
+  if (isRecord(v) && typeof v.printer === 'string') {
+    if (v.kind === 'direct') return v as Location;
+    if (v.kind === 'ams' && Number.isInteger(v.slot)) return v as Location;
+  }
+  return isRecord(v) && v.kind === 'storage' ? (v as Location) : { kind: 'storage' };
+}
+
+/**
+ * Checks data from outside - GitHub, or this browser's own copy - before the app
+ * relies on it. The file can be edited by hand, so a missing detail gets a sane
+ * value. Anything that would mean dropping a spool or printer throws instead:
+ * the next save would make that loss permanent.
+ */
+export function parseInventory(raw: unknown): Inventory {
+  if (!isRecord(raw) || !Array.isArray(raw.spools) || !Array.isArray(raw.printers)) {
+    throw new Error('The inventory file is damaged: it has no list of spools and printers.');
+  }
+  if (amount(raw.version, 1) > 1) {
+    throw new Error('The inventory file was saved by a newer version of the app. Reload to update.');
+  }
+  const seen = new Set<string>();
+  const identified = (v: unknown, what: string): Record<string, unknown> => {
+    if (!isRecord(v) || typeof v.id !== 'string' || !v.id) throw new Error(`The inventory file is damaged: a ${what} has no id.`);
+    if (seen.has(`${what}:${v.id}`)) throw new Error(`The inventory file is damaged: two ${what}s share the id ${v.id}.`);
+    seen.add(`${what}:${v.id}`);
+    return v;
+  };
+
+  const printers = raw.printers.map((v) => {
+    const p = identified(v, 'printer');
+    return {
+      ...p,
+      name: text(p.name, 'Printer'),
+      model: text(p.model, 'Something else'),
+      amsUnits: Math.max(0, Math.min(16, Math.round(amount(p.amsUnits, 0)))),
+      slotsPerUnit: Math.max(1, Math.min(16, Math.round(amount(p.slotsPerUnit, 4)))),
+    } as Printer;
+  });
+
+  const spools = raw.spools.map((v) => {
+    const s = identified(v, 'spool');
+    const out = {
+      ...s,
+      brand: text(s.brand, 'Other'),
+      material: text(s.material, 'PLA'),
+      colorName: text(s.colorName, 'Unknown'),
+      hex: text(s.hex, '#888888'),
+      form: s.form === 'refill' ? 'refill' : 'spool',
+      mounted: s.mounted === true,
+      netWeightG: amount(s.netWeightG, 1000),
+      remainingPct: amount(s.remainingPct, 100),
+      sealed: s.sealed === true,
+      location: parseLocation(s.location),
+    } as Spool;
+    if (s.hexes !== undefined && !(Array.isArray(s.hexes) && s.hexes.every((h) => typeof h === 'string'))) delete out.hexes;
+    if (s.history !== undefined) {
+      out.history = (Array.isArray(s.history) ? s.history : []).filter(
+        (e): e is HistoryEntry => isRecord(e) && typeof e.id === 'string' && typeof e.at === 'string' && typeof e.kind === 'string',
+      );
+    }
+    return out;
+  });
+
+  return {
+    ...raw,
+    version: 1,
+    printers,
+    spools,
+    emptySpools: amount(raw.emptySpools, 0),
+    ...(raw.resealBags === undefined ? {} : { resealBags: amount(raw.resealBags, 0) }),
+    updatedAt: text(raw.updatedAt, ''),
+  };
 }
 
 export function totalSlots(p: Printer): number {
@@ -197,7 +278,7 @@ export function reconcile(inv: Inventory): void {
       spool.location = { kind: 'storage' };
       continue;
     }
-    if (loc.kind === 'ams' && (printer.amsUnits === 0 || loc.slot < 1 || loc.slot > totalSlots(printer))) {
+    if (loc.kind === 'ams' && (printer.amsUnits === 0 || !Number.isInteger(loc.slot) || loc.slot < 1 || loc.slot > totalSlots(printer))) {
       spool.location = { kind: 'storage' };
       continue;
     }

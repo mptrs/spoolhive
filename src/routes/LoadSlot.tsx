@@ -1,5 +1,5 @@
 import type { JSX } from 'preact';
-import { useMemo, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
 import { useApp } from '../lib/store';
 import { back, href } from '../lib/router';
 import { productLines, type ColourGroup } from '../lib/stock';
@@ -28,6 +28,7 @@ export function LoadSlot({ printerId, slot }: { printerId: string; slot: number 
   const { inv } = useApp();
   const header = useHeaderHeight<HTMLElement>();
   const [open, setOpen] = useState<string | null>(null);
+  const picked = useRef(false);
   const printer = inv.printers.find((p) => p.id === printerId);
   const hasAms = (printer?.amsUnits ?? 0) > 0;
 
@@ -42,11 +43,11 @@ export function LoadSlot({ printerId, slot }: { printerId: string; slot: number 
   );
   const { visible, filter } = useLineFilter(all);
 
-  if (!printer || slot < 1 || slot > totalSlots(printer)) {
+  if (!printer || !Number.isInteger(slot) || slot < 1 || slot > totalSlots(printer)) {
     return (
       <div class="screen">
         <header class="topbar">
-          <Icon name="printer" />
+          <BackButton to="/" label="Back to printers" />
           <div class="topbar__title">Load slot</div>
         </header>
         <div class="screen__body">
@@ -60,6 +61,9 @@ export function LoadSlot({ printerId, slot }: { printerId: string; slot: number 
   const current = inv.spools.find((s) => s.location.kind !== 'storage' && s.location.printer === printerId && sameSlot(s, hasAms, slot));
 
   const load = (spool: Spool): void => {
+    // The list shifts as soon as one is loaded, so a double tap would load its neighbour too.
+    if (picked.current) return;
+    picked.current = true;
     if (needsSpool(spool)) mountRefill(spool.id, target);
     else setLocation(spool.id, target);
     back('/');

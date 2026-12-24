@@ -1,6 +1,6 @@
-import type { JSX } from 'preact';
+import type { CSSProperties, JSX } from 'preact';
 import { useState } from 'preact/hooks';
-import { canEdit, useApp } from '../lib/store';
+import { canEdit, syncStatus, useApp } from '../lib/store';
 import { href } from '../lib/router';
 import { isEmpty, needsSpool, totalSlots, type Printer, type Spool, wholePct } from '../lib/types';
 import { Icon, Note, SpoolDisc, TabBar, pctColor } from '../components/ui';
@@ -12,7 +12,7 @@ const LOW_PCT = 15;
 
 export function Printers(): JSX.Element {
   const app = useApp();
-  const { inv, pending, syncing, online, lastSync } = app;
+  const { inv, lastSync } = app;
   const writable = canEdit(app);
   // A regular spool taken out empty: was its spool reusable? Same question as on the spool page.
   const [askReusable, setAskReusable] = useState<string | null>(null);
@@ -29,8 +29,7 @@ export function Printers(): JSX.Element {
   const stored = inv.spools.length - loaded.length;
   const refillsWaiting = inv.spools.filter(needsSpool).length;
 
-  const syncLabel = !online ? 'Offline' : syncing ? 'Saving' : pending > 0 ? `${pending} to push` : 'Synced';
-  const syncTone = !online ? 'var(--faint)' : pending > 0 || syncing ? 'var(--accent)' : 'var(--green)';
+  const { label: syncLabel, tone: syncTone } = syncStatus(app);
 
   return (
     <div class="screen screen--tabbed screen--wide">
@@ -162,7 +161,7 @@ function PrinterCard({
   });
 
   return (
-    <section class="card" style={{ '--slots': Math.min(count, 4) } as JSX.CSSProperties}>
+    <section class="card" style={{ '--slots': Math.min(count, 4) } as CSSProperties}>
       <a class="rowlink" href={href(`/printer/${printer.id}`)} style={{ marginBottom: '12px' }}>
         <span class="dot" style={{ background: 'var(--green)' }} />
         <span class="grow">

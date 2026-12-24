@@ -8,7 +8,7 @@ import { relativeTime } from '../lib/util';
 
 export function Connect(): JSX.Element {
   const app = useApp();
-  const [token, setDraft] = useState('');
+  const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [owner, setOwner] = useState(app.repo?.owner ?? '');
@@ -16,6 +16,8 @@ export function Connect(): JSX.Element {
   const connected = canEdit(app);
 
   const unlock = async (): Promise<void> => {
+    // Copying a token easily picks up a space or line break, which makes it invalid.
+    const token = draft.trim();
     if (!app.repo || !token) return;
     setBusy(true);
     setProblem(null);
@@ -71,9 +73,9 @@ export function Connect(): JSX.Element {
               type="button"
               class="btn btn--block"
               style={{ marginTop: '10px' }}
-              disabled={!owner || !repo}
+              disabled={!owner.trim() || !repo.trim()}
               onClick={() => {
-                const ref = { owner, repo, branch: 'main', path: DATA_PATH };
+                const ref = { owner: owner.trim(), repo: repo.trim(), branch: 'main', path: DATA_PATH };
                 saveRepoOverride(ref);
                 setRepo(ref);
                 void pull();
@@ -131,7 +133,7 @@ export function Connect(): JSX.Element {
               type="password"
               autocomplete="off"
               placeholder="github_pat_…"
-              value={token}
+              value={draft}
               onInput={(e) => setDraft((e.target as HTMLInputElement).value)}
             />
             <div class="muted" style={{ marginTop: '8px', lineHeight: 1.45 }}>
@@ -151,7 +153,7 @@ export function Connect(): JSX.Element {
               </div>
             )}
 
-            <button type="button" class="btn btn--block" style={{ marginTop: '14px' }} disabled={!token || !app.repo || busy} onClick={() => void unlock()}>
+            <button type="button" class="btn btn--block" style={{ marginTop: '14px' }} disabled={!draft.trim() || !app.repo || busy} onClick={() => void unlock()}>
               {busy ? 'Checking…' : 'Unlock editing'}
             </button>
 

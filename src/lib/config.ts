@@ -17,6 +17,24 @@ declare const __APP_VERSION__: string;
 /** The release this build belongs to, such as "1.4.0", or "dev" outside a deploy. */
 export const APP_VERSION = __APP_VERSION__;
 
+/** A browser can block storage outright, and then even reading throws. The app still works for this visit. */
+function readStored(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStored(key: string, value: string): void {
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+  } catch {
+    /* blocked or full: it lasts until the page closes */
+  }
+}
+
 /**
  * A GitHub Pages project site is served from https://<owner>.github.io/<repo>/,
  * so the app can work out which repo it lives in without being told. Anything
@@ -24,11 +42,13 @@ export const APP_VERSION = __APP_VERSION__;
  * override the user can set on the Sync screen.
  */
 export function detectRepo(): RepoRef | null {
-  const stored = localStorage.getItem(OVERRIDE_KEY);
+  const stored = readStored(OVERRIDE_KEY);
   if (stored) {
     try {
-      const parsed = JSON.parse(stored) as RepoRef;
-      if (parsed.owner && parsed.repo) return parsed;
+      const parsed = JSON.parse(stored) as Partial<RepoRef> | null;
+      if (parsed?.owner && parsed.repo) {
+        return { owner: parsed.owner, repo: parsed.repo, branch: parsed.branch || 'main', path: parsed.path || DATA_PATH };
+      }
     } catch {
       /* fall through to detection */
     }
@@ -53,17 +73,15 @@ export function detectRepo(): RepoRef | null {
 }
 
 export function saveRepoOverride(ref: RepoRef | null): void {
-  if (ref) localStorage.setItem(OVERRIDE_KEY, JSON.stringify(ref));
-  else localStorage.removeItem(OVERRIDE_KEY);
+  writeStored(OVERRIDE_KEY, ref ? JSON.stringify(ref) : '');
 }
 
 export function readToken(): string {
-  return localStorage.getItem(TOKEN_KEY) ?? '';
+  return readStored(TOKEN_KEY) ?? '';
 }
 
 export function writeToken(token: string): void {
-  if (token) localStorage.setItem(TOKEN_KEY, token);
-  else localStorage.removeItem(TOKEN_KEY);
+  writeStored(TOKEN_KEY, token);
 }
 
 export function emptyInventory(): Inventory {

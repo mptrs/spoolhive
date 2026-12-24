@@ -1,5 +1,5 @@
 import type { ComponentChildren, JSX } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import { Icon } from './ui';
 
 /**
@@ -20,7 +20,9 @@ export function Sheet({
   const gone = useRef(false);
   const pressedBeside = useRef(false);
 
-  useEffect(() => {
+  // A layout effect, so closing happens before the window leaves the page: after
+  // that there is no focus left to hand back.
+  useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
     return () => {

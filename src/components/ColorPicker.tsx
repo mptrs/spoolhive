@@ -16,6 +16,8 @@ export interface Picked {
 
 type View = 'find' | 'browse' | 'custom';
 
+const HEX = /^#[0-9a-f]{6}$/i;
+
 const MAX_MATCHES = 8;
 const MAX_POPULAR = 6;
 /** Your own types shown before "Show all": enough for the usual restock, short enough to reach Browse. */
@@ -78,8 +80,8 @@ export function ColorPicker({
 
   const selection: Picked | null =
     view === 'custom'
-      ? custom.name
-        ? { brand: custom.brand || 'Other', material: custom.material || 'PLA', color: custom.name, hex: custom.hex }
+      ? custom.name.trim() && HEX.test(custom.hex.trim())
+        ? { brand: custom.brand.trim() || 'Other', material: custom.material.trim() || 'PLA', color: custom.name.trim(), hex: custom.hex.trim() }
         : null
       : type
         ? picked
@@ -216,7 +218,7 @@ export function ColorPicker({
 
         {showAction && (
           <button type="button" class="btn btn--block" style={{ marginTop: '14px' }} disabled={!selection} onClick={() => selection && onPick(selection)}>
-            {selection ? actionLabel(selection) : 'Pick a colour'}
+            {selection ? actionLabel(selection) : view === 'custom' ? (custom.name.trim() ? 'Enter a colour like #1A2B3C' : 'Give the colour a name') : 'Pick a colour'}
           </button>
         )}
       </div>
@@ -376,7 +378,7 @@ function CustomForm({ value, onChange, onCancel }: { value: CustomValue; onChang
           onInput={(e) => set({ hex: (e.target as HTMLInputElement).value })}
           style={{ width: '56px', height: '46px', background: 'none', border: '1px solid var(--line)', borderRadius: '11px', padding: '4px' }}
         />
-        <input class="field grow mono" value={value.hex} aria-label="Colour hex" onInput={(e) => set({ hex: (e.target as HTMLInputElement).value })} />
+        <input class="field grow mono" value={value.hex} aria-label="Colour hex, such as #1A2B3C" aria-invalid={!HEX.test(value.hex.trim())} onInput={(e) => set({ hex: (e.target as HTMLInputElement).value })} />
       </div>
     </>
   );
