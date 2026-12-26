@@ -821,7 +821,7 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 29.6,
+      "remainingPct": 28.6,
       "sealed": false,
       "dryState": "dry",
       "location": {
@@ -860,6 +860,13 @@
           "kind": "print",
           "grams": 85,
           "leftG": 305
+        },
+        {
+          "id": "4afe9827-9662-43f5-b164-3a739ab5b9a0",
+          "at": "2026-12-26T16:48:49.398Z",
+          "kind": "print",
+          "grams": 10,
+          "leftG": 286
         }
       ]
     },
@@ -1584,6 +1591,6 @@
     }
   ],
   "emptySpools": 1,
-  "updatedAt": "2026-12-26T09:51:54.043Z",
+  "updatedAt": "2026-12-26T16:48:49.399Z",
   "resealBags": 10
 }
