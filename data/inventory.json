@@ -835,13 +835,11 @@
       "form": "spool",
       "mounted": false,
       "netWeightG": 1000,
-      "remainingPct": 1,
+      "remainingPct": 0,
       "sealed": false,
       "dryState": "dry",
       "location": {
-        "kind": "ams",
-        "printer": "maker-bee",
-        "slot": 1
+        "kind": "storage"
       },
       "id": "ebf8ade7-7c48-4d20-a904-0c461587d603",
       "addedAt": "2026-09-28T21:31:42.044Z",
@@ -909,6 +907,16 @@
           "kind": "print",
           "grams": 210,
           "leftG": 10
+        },
+        {
+          "id": "e63288bf-18b3-47cb-b093-3e8b2e38fbcd",
+          "at": "2026-12-31T16:59:23.445Z",
+          "kind": "unloaded"
+        },
+        {
+          "id": "00f7cbe3-2335-451c-99cd-c8943884a53f",
+          "at": "2026-12-31T16:59:23.445Z",
+          "kind": "empty"
         }
       ]
     },
@@ -1661,6 +1669,6 @@
     }
   ],
   "emptySpools": 1,
-  "updatedAt": "2026-12-31T16:59:06.614Z",
+  "updatedAt": "2026-12-31T16:59:23.445Z",
   "resealBags": 10
 }
